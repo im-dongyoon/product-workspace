@@ -1,22 +1,88 @@
 # product-workspace
 
-기획·디자인·개발 팀이 함께 쓰는 **프로젝트 데이터 레포** 템플릿.
+기획·디자인·개발(웹·앱·서버) 팀이 함께 쓰는 **프로젝트 데이터 레포** 템플릿.
+프로젝트를 시작할 때 이 레포를 복사해서 쓴다. 복사한 레포는 그 프로젝트의 기획·디자인·기술 설계의 정본이 된다.
 
-- 이 레포는 프로젝트 관리 도구가 아니라 프로젝트 데이터의 정본이다. 담당자·일정·작업 상태는 두지 않는다.
-- AI는 팀원 각자의 Claude·ChatGPT 구독으로 쓴다 (Claude Code, Codex). 서버나 API 키는 없다.
-- 고치는 권한은 GitHub 레포 권한이다. 고치기는 AI 도구에서, 승인은 PR에서, 보기는 뷰어에서.
-- 화면 모양의 정본은 Figma. 레포에는 화면 ID, 상태 목록, 프레임 링크, 디자인 값(토큰), 화면 문구가 있다.
+> 지금 상태: v0.1. `ia` 스킬만 완성된 샘플이고, 나머지 스킬·뷰어·CI는 만드는 중이다. 아래 표에 상태를 적어 두었다.
 
-## 상태 (v0.1)
+---
 
-| 부분 | 상태 |
+## 이 레포의 원칙
+
+| 원칙 | 뜻 |
 |-|-|
-| 폴더 구조, `AGENTS.md`, `project.config` | 초안 |
-| `ia` 스킬 (절차 + 전문 지식 + 검사 스크립트 + 양식) | **샘플 완성** |
-| 나머지 스킬 (`kickoff`, `refine`, `spec-*`, `tech-*`, `align`, `screens`, `setup`) | 예정. `ia`와 같은 틀로 만든다 |
-| 뷰어, CI | 예정 |
-| 설계 문서 | `docs/설계-v0.3.md` |
-| 예시 프로젝트 | `examples/sanchaek-mate/` (가상 프로젝트 '산책메이트') |
+| 프로젝트 데이터의 정본 | 무엇을, 왜, 어떻게 만들기로 했는지가 여기 있다. 담당자·일정·작업 진행은 두지 않는다 (관리 도구는 선택: 없음 / Linear / GitHub Issues / Jira) |
+| AI는 각자의 구독으로 | 팀원 각자의 Claude 또는 ChatGPT 구독으로 Claude Code·Codex를 쓴다. 서버, API 키, 크레딧이 없다 |
+| 고치는 권한 = GitHub 권한 | 고치기는 AI 도구에서, 승인은 PR에서, 보기는 뷰어(예정)에서 |
+| Figma는 예외 | 화면 모양의 정본은 Figma. 레포에는 화면 ID, 상태 목록, 프레임 링크, 디자인 값(토큰), 화면 문구가 있다 |
+| 개발 레포는 별개 | 코드는 각 개발 레포에. 개발 레포에 바라는 것은 PR·브랜치 이름에 기능 ID(F-000)를 적는 것 하나 |
+
+## 어디서 작업하나
+
+IDE를 켤 필요 없다. 파일을 고치고 PR을 올리는 일은 AI 도구가 한다.
+
+| 사람 | 작업하는 곳 |
+|-|-|
+| 개발자 | 터미널의 Claude Code 또는 Codex |
+| 기획·디자인 (Claude 구독) | Claude 데스크톱 앱의 Code 탭, 또는 브라우저 claude.ai/code (클라우드 세션은 설치 없이 레포를 열고, 레포의 스킬·규칙이 그대로 적용된다) |
+| 기획·디자인 (ChatGPT 구독) | Codex Cloud (chatgpt.com/codex, 데스크톱·모바일 앱) |
+| 승인 | GitHub PR 화면 |
+
+## 일하는 흐름
+
+```
+회의 → /kickoff (회의록 붙여 넣기) → 초안 + 질문 → PR 승인
+                                          ↓
+                         /refine 로 질문에 답 → AI가 영향받는 곳까지 고쳐 PR → 반복
+                                          ↓
+                    제품 확정 → /ia (디자인) · /tech-plan (개발)
+                                          ↓
+         기능마다: 스펙 + 유저플로우(기획) → 화면·시안·문구(디자인) → API 계약(서버) → 착수 가능
+                                          ↓
+                    개발 레포에서 구현 → /align 으로 어디까지 됐는지 맞춤 → 출시
+```
+
+사람이 하는 일은 세 가지: **회의, 질문에 답하기, PR 승인**. 정리·수정·진행 확인은 AI와 스크립트가 한다.
+
+## 역할별 처음 할 일
+
+| 역할 | 처음 할 일 | 주로 만드는 것 |
+|-|-|-|
+| 프로젝트 리드 | 이 레포 복사 → `project.config`, `product/context.md` 채우기 (`/setup` 예정) | 설정, 컨텍스트 |
+| 기획 | 첫 회의록을 `/kickoff`에 (예정) | 제품 요약, 기능 스펙, 유저플로우, 정책, 측정 계획 |
+| 디자인 | 제품 확정 뒤 `/ia` | IA, 디자인 시스템, 화면 상태, 화면 문구 (시안은 Figma) |
+| 서버 | 제품 확정 뒤 `/tech-plan` (예정) | 기술 기반, 데이터 모델, API 계약 |
+| 웹·앱 | 착수 가능한 기능을 개발 레포에서 구현, 모르는 건 `/refine`으로 질문 | 코드 (개발 레포) |
+
+## 스킬
+
+| 스킬 | 하는 일 | 상태 |
+|-|-|-|
+| `ia` | 화면 구조(IA): 탭, 화면 목록과 ID, 진입점, 공통 화면 | **완성 (샘플)** |
+| `kickoff` | 회의록 → 후보 비교 또는 기획 초안 + 질문 | 예정 |
+| `refine` | 열린 질문에 답 → 영향받는 곳 수정 + 새 질문 | 예정 |
+| `spec-new` · `spec-review` · `spec-confirm` | 기능 스펙·유저플로우 초안, 6관점 검토, 확정 | 예정 |
+| `screens` | 기능별 필요한 화면·상태 목록 | 예정 |
+| `tech-plan` · `tech-spec` | 기술 기반 / 기능별 API 계약·데이터 변경 | 예정 |
+| `align` | 개발 레포 기준으로 진행 상황 맞추기 | 예정 |
+| `setup` | 복사 직후 1회 설정 | 예정 |
+
+스킬 하나는 `SKILL.md`(절차) + `references/`(전문 지식, 1차 출처 표기) + `scripts/`(검사) + `assets/`(양식)로 되어 있다.
+
+쓰는 법:
+- Claude Code: `/ia` 또는 "IA 만들어 줘"
+- Codex: `$ia` 또는 "IA 만들어 줘"
+
+## 프로젝트 종류 (mode)
+
+`project.config`의 `mode`에 따라 필요한 산출물과 확정 기준이 달라진다.
+
+| mode | 성공 기준의 형식 | 예 |
+|-|-|-|
+| `hackathon` | 심사 기준별 데모 증거 | "3분 데모가 끊김 없이 돈다" |
+| `mvp` | 가설 + 검증 지표 | "첫 산책 후 2주 안 재요청률 40%" |
+| `product` | 지표 + 측정 이벤트 | |
+| `client` | 고객 인수 조건 | |
 
 ## 폴더
 
@@ -27,20 +93,26 @@ product/                  기획: context, overview, features, flows, policies, 
 design/                   디자인: ia, tokens, principles, copy
 tech/                     기술: architecture, data-model, api
 .agents/skills/           공용 스킬 원본 (Codex가 읽는 위치)
-.claude/skills/           Claude Code가 읽는 위치. scripts/sync-skills.mjs로 원본을 복사
+.claude/skills/           Claude Code가 읽는 위치. 원본을 복사해 둔 것
 scripts/                  공용 스크립트
 docs/                     설계 문서
 examples/                 예시 프로젝트
 ```
 
-## 스킬 쓰는 법
+## 스킬을 고칠 때
 
-- Claude Code: `/ia` 또는 "IA 만들어 줘"
-- Codex: `$ia` 또는 "IA 만들어 줘"
-- 스킬을 고친 뒤에는 `node scripts/sync-skills.mjs`로 `.claude/skills/`를 맞춘다.
+1. `.agents/skills/` 아래 원본을 고친다
+2. `node scripts/sync-skills.mjs`로 `.claude/skills/`를 맞춘다 (`--check`를 붙이면 맞는지만 확인)
+3. 사람이 결과를 고친 이유는 해당 스킬 `references/`의 '우리 기준'에 한 줄씩 쌓는다
 
-## 예시 검사 돌려 보기
+## 예시
+
+가상 프로젝트 '산책메이트'로 `ia` 스킬을 돌린 결과: `examples/sanchaek-mate/`
 
 ```
 node .agents/skills/ia/scripts/check-ia.mjs examples/sanchaek-mate
 ```
+
+## 더 보기
+
+- 설계 문서: [`docs/설계-v0.3.md`](docs/설계-v0.3.md)
