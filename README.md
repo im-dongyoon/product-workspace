@@ -3,7 +3,7 @@
 기획·디자인·개발(웹·앱·서버) 팀이 함께 쓰는 **프로젝트 데이터 레포** 템플릿.
 프로젝트를 시작할 때 이 레포를 복사해서 쓴다. 복사한 레포는 그 프로젝트의 기획·디자인·기술 설계의 정본이 된다.
 
-> 지금 상태: v0.1. `ia` 스킬만 완성된 샘플이고, 나머지 스킬·뷰어·CI는 만드는 중이다. 아래 표에 상태를 적어 두었다.
+> 지금 상태: v0.2. `kickoff`·`refine`·`ia` 스킬과 기획 파일 양식이 완성된 샘플이고, 나머지 스킬·뷰어·CI는 만드는 중이다. 아래 표에 상태를 적어 두었다.
 
 ---
 
@@ -49,7 +49,7 @@ IDE를 켤 필요 없다. 파일을 고치고 PR을 올리는 일은 AI 도구�
 | 역할 | 처음 할 일 | 주로 만드는 것 |
 |-|-|-|
 | 프로젝트 리드 | 이 레포 복사 → `project.config`, `product/context.md` 채우기 (`/setup` 예정) | 설정, 컨텍스트 |
-| 기획 | 첫 회의록을 `/kickoff`에 (예정) | 제품 요약, 기능 스펙, 유저플로우, 정책, 측정 계획 |
+| 기획 | 첫 회의록을 `/kickoff`에 | 제품 요약, 기능 스펙, 유저플로우, 정책, 측정 계획 |
 | 디자인 | 제품 확정 뒤 `/ia` | IA, 디자인 시스템, 화면 상태, 화면 문구 (시안은 Figma) |
 | 서버 | 제품 확정 뒤 `/tech-plan` (예정) | 기술 기반, 데이터 모델, API 계약 |
 | 웹·앱 | 착수 가능한 기능을 개발 레포에서 구현, 모르는 건 `/refine`으로 질문 | 코드 (개발 레포) |
@@ -58,9 +58,9 @@ IDE를 켤 필요 없다. 파일을 고치고 PR을 올리는 일은 AI 도구�
 
 | 스킬 | 하는 일 | 상태 |
 |-|-|-|
+| `kickoff` | 회의록 → 후보 비교 또는 기획 초안 + 질문 | **완성 (샘플)** |
+| `refine` | 열린 질문에 답 → 영향받는 곳 수정 + 새 질문 | **완성 (샘플)** |
 | `ia` | 화면 구조(IA): 탭, 화면 목록과 ID, 진입점, 공통 화면 | **완성 (샘플)** |
-| `kickoff` | 회의록 → 후보 비교 또는 기획 초안 + 질문 | 예정 |
-| `refine` | 열린 질문에 답 → 영향받는 곳 수정 + 새 질문 | 예정 |
 | `spec-new` · `spec-review` · `spec-confirm` | 기능 스펙·유저플로우 초안, 6관점 검토, 확정 | 예정 |
 | `screens` | 기능별 필요한 화면·상태 목록 | 예정 |
 | `tech-plan` · `tech-spec` | 기술 기반 / 기능별 API 계약·데이터 변경 | 예정 |
@@ -105,12 +105,34 @@ examples/                 예시 프로젝트
 2. `node scripts/sync-skills.mjs`로 `.claude/skills/`를 맞춘다 (`--check`를 붙이면 맞는지만 확인)
 3. 사람이 결과를 고친 이유는 해당 스킬 `references/`의 '우리 기준'에 한 줄씩 쌓는다
 
-## 예시
+## 기획 파일 양식
 
-가상 프로젝트 '산책메이트'로 `ia` 스킬을 돌린 결과: `examples/sanchaek-mate/`
+| 파일 | 담는 것 |
+|-|-|
+| `product/meetings/M-000.md` | 회의 원문. 모든 인용의 근거 (말은 고치지 않음) |
+| `product/overview.md` | 제품 요약: 한 줄, 문제·기존 대안, 대상, 성공 기준, 기간, 첫 출시 범위, 안 하는 것, 위험 |
+| `product/features/F-000.md` | 기능 스펙: 요구사항 → 기능 → 9칸, 수용 기준(AC-F000-n) |
+| `product/questions/Q-000.md` | 질문 하나에 파일 하나: 받는 역할, 종류, 막는 것, 보기마다 수정안, 추천 |
+| `product/decisions.md` | 결정 한 줄씩: 확정·미정·기각·대체됨, 근거 인용 |
+| `product/candidates.md` | 회의가 서비스 하나로 안 모였을 때 후보 비교 |
+
+근거 표기: 회의 인용 `[M-001 47:10 "원문 그대로"]`, 질문 답 `[Q-001 답]`, AI가 채운 것 `[추정]`.
+
+## 검사 스크립트
 
 ```
-node .agents/skills/ia/scripts/check-ia.mjs examples/sanchaek-mate
+node scripts/check-product.mjs [프로젝트]                     # 기획 데이터: ID, 참조, 인용이 원문에 있는지, 결정·질문·기능 형식
+node .agents/skills/ia/scripts/check-ia.mjs [프로젝트]       # IA
+node .agents/skills/refine/scripts/next-questions.mjs [프로젝트] --to 기획   # 다음에 물을 질문
+node .agents/skills/refine/scripts/impact.mjs F-002 [프로젝트]               # 바뀐 ID의 영향 찾기
+```
+
+## 예시
+
+가상 프로젝트 '산책메이트': 회의 1개로 `kickoff` → `refine` 1라운드 → `ia`까지 돌린 상태. `examples/sanchaek-mate/`
+
+```
+node scripts/check-product.mjs examples/sanchaek-mate
 ```
 
 ## 더 보기
