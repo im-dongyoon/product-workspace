@@ -1,4 +1,4 @@
-# project-template
+# product-workspace
 
 기획·디자인·개발 팀이 함께 쓰는 **프로젝트 데이터 레포** 템플릿.
 
