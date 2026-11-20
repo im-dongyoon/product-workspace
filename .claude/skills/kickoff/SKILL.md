@@ -8,7 +8,7 @@ description: 회의 전사본이나 회의록 AI 요약을 받아 기획을 셋�
 판단 기준: `references/kickoff-knowledge.md`를 **반드시 먼저 읽는다**. 질문 형식은 `refine` 스킬의 `references/refine-knowledge.md` 3절을 따른다.
 
 ## 1. 읽기
-1. `project.config`의 `mode`, `product/context.md` (기간, 성공 기준 형식, 지킬 것·하지 말 것, 용어)
+1. `product/context.md` (자유 서술 컨텍스트)와 `project.config`의 `rules` (성공 기준 형식, 만들지 않을 산출물 등). context가 비어 있으면 먼저 `context` 스킬을 권한다
 2. 기존 `product/` 전체. `overview.md`에 내용이 있으면 **고치기 모드** (6절)
 
 ## 2. 원문 저장
@@ -29,7 +29,7 @@ description: 회의 전사본이나 회의록 AI 요약을 받아 기획을 셋�
 ## 5. 셋업 (지식 6~8절)
 | 파일 | 할 일 |
 |-|-|
-| `product/overview.md` | 한 줄, 문제와 기존 대안, 대상, 성공 기준(mode 형식), 기간, 첫 출시 범위, 안 하는 것, 위험·모르는 것 |
+| `product/overview.md` | 한 줄, 문제와 기존 대안, 대상, 성공 기준(`rules.success_format` 형식), 기간, 첫 출시 범위, 안 하는 것, 위험·모르는 것 |
 | `product/features/F-000.md` | 기능마다 1개. 왜, 요구사항, 9칸은 **근거 있는 칸만**, 수용 기준은 회의에서 나온 조건만 |
 | `product/flows/F-000.md` | 핵심 기능만. 화면은 아직 IA가 없으면 전부 `[[새 화면 후보: 이름]]` |
 | `product/decisions.md` | 뽑은 결정 전부. 확정·기각은 인용 필수, 미정은 질문과 연결 |

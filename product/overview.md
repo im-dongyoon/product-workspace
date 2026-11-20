@@ -18,7 +18,7 @@ updated:
 - 역할:
 
 ## 성공 기준
-<!-- project.config의 mode에 맞는 형식. hackathon: 심사 기준별 데모 증거 / mvp: 가설 + 검증 지표 / product: 지표 + 측정 이벤트 / client: 고객 인수 조건 -->
+<!-- project.config의 rules.success_format 형식을 따른다 (context.md에서 끌어낸 것) -->
 
 ## 기간 (appetite)
 <!-- 이 제품에 쓸 시간. 추정이 아니라 정해 둔 예산 -->

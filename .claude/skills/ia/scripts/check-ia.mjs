@@ -14,7 +14,16 @@ const add = (rule, level, target, msg) => findings.push({ rule, level, target, m
 
 // ---------- 읽기 ----------
 const cfg = read('project.config') || '';
-const mode = (cfg.match(/^mode:\s*(\w+)/m) || [])[1] || 'mvp';
+function rulesOf(cfg) {
+  const out = {}; const m = cfg.match(/^rules:\s*\n((?:[ \t]+.*\n?)*)/m); if (!m) return out;
+  for (const line of m[1].split('\n')) { const kv = line.match(/^\s+(\w+):\s*(.*?)\s*(#.*)?$/); if (!kv) continue; let v = kv[2];
+    if (/^\[.*\]$/.test(v)) v = v.slice(1, -1).split(',').map(s => s.trim()).filter(Boolean);
+    else if (/^\d+$/.test(v)) v = Number(v); else if (v === 'true' || v === 'false') v = v === 'true'; else v = v.replace(/^"|"$/g, '');
+    out[kv[1]] = v; }
+  return out;
+}
+const rules = rulesOf(cfg);
+const commonScreens = Array.isArray(rules.common_screens) ? rules.common_screens : ['오류'];
 const cfgPlatform = (cfg.match(/^platform:\s*(\w+)/m) || [])[1] || 'app';
 
 function frontmatter(text) {
@@ -121,16 +130,11 @@ for (const e of entries) {
     if (cur && !none(cur.parent) && cur.parent !== pathIds[i + 1]) add('IA-08', 'warn', e.entry, `${pathIds[i]}의 상위는 ${cur.parent}인데 경로는 ${pathIds[i + 1]}로 가요`);
   }
 }
-// IA-09 mode별 필수 공통 화면
+// IA-09 필수 공통 화면 (rules.common_screens) + 알림 기능이 첫 출시면 알림 목록
 const hasNotif = features.some(f => /알림/.test(f.name) && f.release === '첫 출시');
-const need = {
-  hackathon: [],
-  mvp: [['오류', /오류/], ...(hasNotif ? [['알림 목록', /알림 목록/]] : [])],
-  product: [['설정', /설정/], ['오류', /오류/], ['점검 중', /점검/], ['권한 없음', /권한 없음/], ...(hasNotif ? [['알림 목록', /알림 목록/]] : [])],
-};
-need.client = need.product;
-for (const [label, re] of (need[mode] || need.mvp)) {
-  if (!screens.some(s => re.test(s.name))) add('IA-09', 'warn', '공통 화면', `mode '${mode}'에서 필요한 '${label}' 화면이 없어요`);
+const needScreens = [...commonScreens, ...(hasNotif && !commonScreens.includes('알림 목록') ? ['알림 목록'] : [])];
+for (const label of needScreens) {
+  if (!screens.some(s => s.name.includes(label))) add('IA-09', 'warn', '공통 화면', `필요한 공통 화면 '${label}'이 없어요${label === '알림 목록' && !commonScreens.includes(label) ? ' (첫 출시에 알림 기능이 있어서)' : ' (rules.common_screens)'}`);
 }
 // IA-10 모달·시트 아래 화면
 for (const s of screens) {
@@ -152,7 +156,7 @@ const warns = findings.filter(f => f.level === 'warn').length;
 const lines = [];
 lines.push('# IA 검사 결과');
 lines.push('');
-lines.push(`- 대상: \`${path.relative(process.cwd(), root) || '.'}\` · mode \`${mode}\` · platform \`${platform}\` · IA 상태 \`${iaFm.status || '-'}\``);
+lines.push(`- 대상: \`${path.relative(process.cwd(), root) || '.'}\` · 필수 공통 화면 ${needScreens.join('·') || '없음'} · platform \`${platform}\` · IA 상태 \`${iaFm.status || '-'}\``);
 lines.push(`- **오류 ${errors} · 경고 ${warns}**`);
 lines.push(`- 정보: 화면 ${screens.length}개 · 최상위 목적지 ${nav.length}개 · 진입점 ${entries.length}개 · 최대 깊이 ${maxDepth} · 첫 출시 기능 ${features.filter(f => f.release === '첫 출시').length}개`);
 lines.push('');

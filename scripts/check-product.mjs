@@ -37,7 +37,16 @@ function tableRows(text) {
 
 // ---------- 설정 ----------
 const cfg = rd('project.config') || '';
-const mode = (cfg.match(/^mode:\s*(\w+)/m) || [])[1] || 'mvp';
+function rulesOf(cfg) {
+  const out = {}; const m = cfg.match(/^rules:\s*\n((?:[ \t]+.*\n?)*)/m); if (!m) return out;
+  for (const line of m[1].split('\n')) { const kv = line.match(/^\s+(\w+):\s*(.*?)\s*(#.*)?$/); if (!kv) continue; let v = kv[2];
+    if (/^\[.*\]$/.test(v)) v = v.slice(1, -1).split(',').map(s => s.trim()).filter(Boolean);
+    else if (/^\d+$/.test(v)) v = Number(v); else if (v === 'true' || v === 'false') v = v === 'true'; else v = v.replace(/^"|"$/g, '');
+    out[kv[1]] = v; }
+  return out;
+}
+const rules = rulesOf(cfg);
+const requiredSlots = Array.isArray(rules.required_slots) && rules.required_slots.length ? rules.required_slots : ['동작', '결과', '예외', '표시'];
 
 // ---------- 정의된 ID 모으기 ----------
 const defined = { F: new Set(), Q: new Set(), D: new Set(), M: new Set(), S: new Set(), PL: new Set(), AC: new Set() };
@@ -172,8 +181,6 @@ for (const [id, q] of Object.entries(questions)) {
 // ---------- P-06 기능 ----------
 const FS = ['작성 중', '확정', '출시', '보류'];
 const FR = ['첫 출시', '다음', '검토', '보류'];
-const needSlots = { hackathon: ['동작', '결과', '표시'], mvp: ['동작', '결과', '예외', '표시'], product: ['선행조건', '트리거', '동작', '결과', '예외', '표시', '권한', '규칙', '데이터'] };
-needSlots.client = needSlots.product;
 const openQs = Object.values(questions).filter(q => q.h.status === '열림');
 for (const [id, f] of Object.entries(features)) {
   const h = f.h; const b = stripComments(body(f.text));
@@ -187,7 +194,7 @@ for (const [id, f] of Object.entries(features)) {
     for (const blk of blocks) {
       const name = blk.split('\n')[0].trim();
       const rows = Object.fromEntries(tableRows(blk).map(r => [r[0], r[1] || '']));
-      for (const s of (needSlots[mode] || needSlots.mvp)) if (!rows[s]) add('P-06', 'error', id, `확정인데 ${name}의 '${s}' 칸이 비어 있어요 (mode ${mode})`);
+      for (const s of requiredSlots) if (!rows[s]) add('P-06', 'error', id, `확정인데 ${name}의 '${s}' 칸이 비어 있어요 (rules.required_slots)`);
     }
   }
 }
@@ -213,7 +220,7 @@ const warns = findings.filter(f => f.level === 'warn').length;
 const order = { error: 0, warn: 1, info: 2 };
 const out = [];
 out.push('# 기획 데이터 검사 결과', '');
-out.push(`- 대상: \`${path.relative(process.cwd(), root) || '.'}\` · mode \`${mode}\``);
+out.push(`- 대상: \`${path.relative(process.cwd(), root) || '.'}\` · 확정 때 필수 칸: ${requiredSlots.join('·')}`);
 out.push(`- **오류 ${errors} · 경고 ${warns}**`);
 out.push(`- 정보: 기능 ${defined.F.size} · 수용 기준 ${defined.AC.size} · 결정 ${defined.D.size} · 질문 ${defined.Q.size} (열림 ${openQs.length}: ${Object.entries(byRole).map(([r, n]) => `${r} ${n}`).join(', ') || '없음'}) · 회의 ${defined.M.size} · 회의 인용 ${citeCount} · [추정] ${guess}`);
 out.push('');

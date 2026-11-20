@@ -1,12 +1,10 @@
 # 예시 검사 결과 (2026-11-19)
 
-아래는 레포 루트에서 돌린 결과를 그대로 붙인 것.
-
 ```
 $ node scripts/check-product.mjs examples/sanchaek-mate
 # 기획 데이터 검사 결과
 
-- 대상: `examples/sanchaek-mate` · mode `mvp`
+- 대상: `examples/sanchaek-mate` · 확정 때 필수 칸: 동작·결과·예외·표시
 - **오류 0 · 경고 0**
 - 정보: 기능 6 · 수용 기준 6 · 결정 12 · 질문 9 (열림 8: 기획 6, 디자인 2) · 회의 1 · 회의 인용 57 · [추정] 14
 
@@ -17,7 +15,7 @@ $ node scripts/check-product.mjs examples/sanchaek-mate
 $ node .agents/skills/ia/scripts/check-ia.mjs examples/sanchaek-mate
 # IA 검사 결과
 
-- 대상: `examples/sanchaek-mate` · mode `mvp` · platform `app` · IA 상태 `작성 중`
+- 대상: `examples/sanchaek-mate` · 필수 공통 화면 오류·알림 목록 · platform `app` · IA 상태 `작성 중`
 - **오류 0 · 경고 1**
 - 정보: 화면 16개 · 최상위 목적지 4개 · 진입점 6개 · 최대 깊이 3 · 첫 출시 기능 4개
 
@@ -28,7 +26,7 @@ $ node .agents/skills/ia/scripts/check-ia.mjs examples/sanchaek-mate
 규칙 설명: `.agents/skills/ia/references/ia-knowledge.md` 6절
 
 $ node .agents/skills/refine/scripts/next-questions.mjs examples/sanchaek-mate
-# 다음 질문 (mode mvp, 최대 5개)
+# 다음 질문 (최대 5개)
 
 | 순위 | 질문 | 받는 역할 | 종류 | 막는 것 | 점수 |
 |-|-|-|-|-|-|

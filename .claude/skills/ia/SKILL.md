@@ -8,7 +8,7 @@ description: 화면 구조(IA)를 만들거나 고친다. 최상위 이동 구�
 결과물: `design/ia.md` (양식 `assets/ia-template.md`). 판단 기준: `references/ia-knowledge.md`를 **반드시 먼저 읽는다**.
 
 ## 1. 읽기
-1. `project.config`: `mode`(산출물 범위가 다름, 지식 파일 5절), `platform`(app | web | both)
+1. `product/context.md`와 `project.config`: `platform`(app | web | both), `rules.common_screens`(필수 공통 화면). 화면 범위는 컨텍스트에 따라 다르다 (지식 5절)
 2. `product/context.md`, `product/overview.md`: 대상 사용자, 역할, 첫 출시 범위
 3. `product/features/*.md`: `release`가 '첫 출시'인 기능이 대상. 각 기능의 요구사항·9칸에서 사용자가 하는 일(과업)을 뽑는다
 4. `product/flows/*.md`: 화면 순서, `[[새 화면 후보: …]]`
@@ -29,7 +29,7 @@ description: 화면 구조(IA)를 만들거나 고친다. 최상위 이동 구�
 
 ## 4. 진입점과 공통 화면
 1. 진입점 표: 앱 시작(로그인 전·후), 푸시 알림, 공유 링크, 딥링크마다 도착 화면과 **뒤로 가기 경로**. 경로는 사용자가 직접 걸어서 올 수 있는 경로와 같아야 한다 (지식 3.5)
-2. 공통 화면: mode별 필수 목록(지식 5절)을 확인한다. 알림 기능이 있으면 알림을 다시 보는 곳이 반드시 있어야 한다
+2. 공통 화면: `rules.common_screens`와 지식 5절을 확인한다. 알림 기능이 있으면 알림을 다시 보는 곳이 반드시 있어야 한다
 
 ## 5. 유저플로우와 맞추기
 - 플로우의 `[[새 화면 후보: 이름]]`을 IA에 넣기로 했으면, 화면 ID를 붙이고 **같은 PR에서 플로우 노드도 ID로 바꾼다**

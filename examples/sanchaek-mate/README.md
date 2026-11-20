@@ -28,7 +28,8 @@
 
 | 파일 | 역할 |
 |-|-|
-| `project.config`, `product/context.md` | mode `mvp`, 플랫폼 app |
+| `product/context.md` | 자유 서술 컨텍스트 (8주, 마포구 검증, 재요청률) |
+| `project.config` | 플랫폼 app, 컨텍스트에서 끌어낸 규칙(rules)과 근거 주석 |
 | `product/meetings/M-001.md` | 회의 원문 (근거) |
 | `product/overview.md` | 제품 요약 |
 | `product/features/F-001~F-006.md` | 기능 스펙 (9칸은 근거 있는 칸만) |
