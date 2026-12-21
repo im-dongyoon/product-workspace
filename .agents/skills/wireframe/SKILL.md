@@ -47,7 +47,7 @@ node .agents/skills/wireframe/scripts/build-figma.mjs <프로젝트 루트>
 | `wireframes/board.svg` | 모든 화면을 사용 순서대로 + 할 일·예외·확인 메모 |
 | `wireframes/S-000.svg` | 화면 하나. 크기 = 프레임 크기 |
 | `flows/F-000.svg` | 플로우 차트: 화면 + 버튼 이름이 붙은 연결선 + 예외 메모 |
-| `figma/*.js` | 위와 같은 그림을 피그마 레이어로 만드는 코드 (`use_figma`용) |
+| `figma/*.js` | 위와 같은 그림을 피그마 레이어로 만드는 코드 (`use_figma`, Aside의 길 2-B용) |
 | `figma-files.json` | 스크립트가 만든 파일 목록. 여기 적힌 것만 정리하고 사람이 넣은 파일은 두므로, 함께 커밋한다 |
 
 검사 오류가 있으면 만들지 않고 이유를 보여 준다. 원본이 하나도 없으면 생성물을 지우지 않고 멈춘다 (일부러 없앴으면 `--prune`).
@@ -56,7 +56,8 @@ node .agents/skills/wireframe/scripts/build-figma.mjs <프로젝트 루트>
 
 ## 6. 피그마에 그리기 (`references/figma-draw.md`)
 1. `figma_file`이 비어 있으면 어느 파일에 그릴지 묻고 `project.config`에 적는다. 새 파일을 말없이 만들지 않는다
-2. 피그마 MCP의 `use_figma`를 쓸 수 있으면 **길 1**, 없으면(Aside 등) **길 2**
+2. 피그마 MCP의 `use_figma`를 쓸 수 있으면 **길 1**, 없으면(Aside 등) **길 2-B**, 그것도 안 되면 길 2-A
+   - 그리기 전에 페이지 이름을 확인한다. '와이어프레임' 페이지를 디자이너가 이미 쓰고 있을 수 있다
 3. 그린 결과를 화면 캡처로 확인한다
 
 ## 7. 기록하고 올리기
