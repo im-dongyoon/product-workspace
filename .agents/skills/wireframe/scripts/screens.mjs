@@ -81,9 +81,12 @@ function shift(i, dy) {
 
 // 화면 옆 메모: 할 일(위), 예외와 확인할 것(오른쪽)
 export function screenUnit(wf, ia, size, memos, x, y) {
-  const head = [T(x, y + 20, 20, `${wf.id}${size.suffix} ${ia.byId.get(wf.id).name}`, { bold: true })];
-  let hy = y + 44; for (const s of wrap(`할 일: ${wf.action}`, 14, size.w)) { head.push(T(x, hy, 14, s)); hy += 20; }
-  const top = y + 92; const f = screenFrame(wf, ia, size, x, top);
+  // 프레임 밖 글은 흰 상자 위에 둔다. 피그마 캔버스 배경이 어두워도 읽히게
+  const words = []; let hy = y + 8;
+  for (const s of wrap(`${wf.id}${size.suffix} ${ia.byId.get(wf.id).name}`, 20, size.w - 24)) { words.push(T(x + 12, hy + 20, 20, s, { bold: true })); hy += 28; }
+  for (const s of wrap(`할 일: ${wf.action}`, 14, size.w - 24)) { words.push(T(x + 12, hy + 15, 14, s)); hy += 20; }
+  const headH = hy + 6 - y; const head = [R(x, y, size.w, headH, { r: 4, fill: C.WHITE, stroke: C.LINE }), ...words];
+  const top = y + Math.max(92, headH + 10); const f = screenFrame(wf, ia, size, x, top);
   const notes = []; let ny = top; const nx = x + size.w + 16;
   const note = (title, str, dash) => {
     const ts = wrap(title, 12, 192), ls = wrap(str, 12, 196); const nh = 12 + ts.length * 17 + ls.length * 17 + 8;

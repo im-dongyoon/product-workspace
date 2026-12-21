@@ -228,8 +228,15 @@ for (const [id, f] of Object.entries(features)) {
 }
 
 // ---------- P-10 주석 ----------
-// HTML 주석은 처음 만나는 '-->'에서 닫힌다. 주석 안에 화살표를 적으면 나머지가 본문으로 새어 나온다
-for (const p of scan) if (stripComments(rd(p)).replace(/```[\s\S]*?```/g, '').replace(/`[^`\n]*`/g, '').includes('-->')) add('P-10', 'error', p, "주석이 중간에 닫혔어요. 주석 안에 화살표(--와 > 붙여 쓰기)를 적지 않아요");
+// HTML 주석은 처음 만나는 '-->'에서 닫힌다. 주석 안에 화살표를 적으면 나머지가 본문으로 새어 나온다.
+// 본문의 화살표(가입 --> 결과)는 정상이다. 주석이 닫힌 뒤 다음 주석 전에, 줄 끝에 남은 '-->'(원래 닫으려던 자리)가 있을 때만 잡는다.
+// 닫힌 줄에 다른 글이 없고 빈 줄로 떨어져 있으면 별개의 본문으로 본다
+// 한계: 주석과 같은 줄이나 바로 아래에 이어진 본문이 '-->'로 끝나면 일찍 닫힌 주석과 모양이 같아 함께 잡힌다
+function closedEarly(t) {
+  const parts = t.replace(/<!--[\s\S]*?-->|```[\s\S]*?```|`[^`\n]*`/g, m => m.startsWith('<!--') ? '\0' : '코드').split('\0').slice(1);
+  return parts.some(rest => { const end = rest.search(/-->[ \t]*(\n|$)/); return end >= 0 && (/^[ \t]*\S/.test(rest) || !/\n[ \t]*\n/.test(rest.slice(0, end))); });
+}
+for (const p of scan) if (closedEarly(rd(p))) add('P-10', 'error', p, "주석이 중간에 닫혔어요. 주석 안에 화살표(--와 > 붙여 쓰기)를 적지 않아요");
 
 // ---------- 출력 ----------
 let guess = 0;

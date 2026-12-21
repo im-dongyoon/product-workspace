@@ -2,8 +2,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="5528" height="2112" viewBox="0 0 5528 2112">
 <rect x="0" y="0" width="5528" height="2112" fill="#FAFAFA"/>
 <g id="S-001 할 일">
-<text x="40" y="60" font-family="Noto Sans KR, sans-serif" font-size="20" font-weight="700" fill="#222222">S-001 시작</text>
-<text x="40" y="84" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#222222">할 일: 처음 온 사람이 서비스가 무엇인지 보고 가입을 시작한다</text>
+<rect x="40" y="40" width="390" height="82" rx="4" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
+<text x="52" y="68" font-family="Noto Sans KR, sans-serif" font-size="20" font-weight="700" fill="#222222">S-001 시작</text>
+<text x="52" y="91" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#222222">할 일: 처음 온 사람이 서비스가 무엇인지 보고 가입을</text>
+<text x="52" y="111" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#222222">시작한다</text>
 </g>
 <g id="S-001" transform="translate(40 132)">
 <rect x="0" y="0" width="390" height="844" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
@@ -35,8 +37,9 @@
 <text x="458" y="232" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="400" fill="#222222">제품 요약 한 줄에서</text>
 </g>
 <g id="S-002 할 일">
-<text x="726" y="60" font-family="Noto Sans KR, sans-serif" font-size="20" font-weight="700" fill="#222222">S-002 가입</text>
-<text x="726" y="84" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#222222">할 일: 계정을 만들고 산책자인지 보호자인지 정한다</text>
+<rect x="726" y="40" width="390" height="62" rx="4" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
+<text x="738" y="68" font-family="Noto Sans KR, sans-serif" font-size="20" font-weight="700" fill="#222222">S-002 가입</text>
+<text x="738" y="91" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#222222">할 일: 계정을 만들고 산책자인지 보호자인지 정한다</text>
 </g>
 <g id="S-002" transform="translate(726 132)">
 <rect x="0" y="0" width="390" height="844" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
@@ -85,8 +88,9 @@
 <text x="1144" y="452" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="400" fill="#222222">산책자는 S-010, 보호자는 S-003</text>
 </g>
 <g id="S-010 할 일">
-<text x="1412" y="60" font-family="Noto Sans KR, sans-serif" font-size="20" font-weight="700" fill="#222222">S-010 근처 반려견</text>
-<text x="1412" y="84" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#222222">할 일: 산책자가 산책하고 싶은 반려견을 고른다</text>
+<rect x="1412" y="40" width="390" height="62" rx="4" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
+<text x="1424" y="68" font-family="Noto Sans KR, sans-serif" font-size="20" font-weight="700" fill="#222222">S-010 근처 반려견</text>
+<text x="1424" y="91" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#222222">할 일: 산책자가 산책하고 싶은 반려견을 고른다</text>
 </g>
 <g id="S-010" transform="translate(1412 132)">
 <rect x="0" y="0" width="390" height="844" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
@@ -153,8 +157,9 @@
 <text x="1830" y="294" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="400" fill="#222222">사진, 이름, 거리 [추정]</text>
 </g>
 <g id="S-011 할 일">
-<text x="2098" y="60" font-family="Noto Sans KR, sans-serif" font-size="20" font-weight="700" fill="#222222">S-011 반려견 프로필</text>
-<text x="2098" y="84" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#222222">할 일: 반려견을 살펴보고 산책을 요청할지 정한다</text>
+<rect x="2098" y="40" width="390" height="62" rx="4" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
+<text x="2110" y="68" font-family="Noto Sans KR, sans-serif" font-size="20" font-weight="700" fill="#222222">S-011 반려견 프로필</text>
+<text x="2110" y="91" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#222222">할 일: 반려견을 살펴보고 산책을 요청할지 정한다</text>
 </g>
 <g id="S-011" transform="translate(2098 132)">
 <rect x="0" y="0" width="390" height="844" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
@@ -209,8 +214,9 @@
 <text x="2516" y="232" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="400" fill="#222222">[추정]</text>
 </g>
 <g id="S-012 할 일">
-<text x="2784" y="60" font-family="Noto Sans KR, sans-serif" font-size="20" font-weight="700" fill="#222222">S-012 산책 요청 보내기</text>
-<text x="2784" y="84" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#222222">할 일: 날짜, 시간, 산책 시간을 골라 요청을 보낸다</text>
+<rect x="2784" y="40" width="390" height="62" rx="4" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
+<text x="2796" y="68" font-family="Noto Sans KR, sans-serif" font-size="20" font-weight="700" fill="#222222">S-012 산책 요청 보내기</text>
+<text x="2796" y="91" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#222222">할 일: 날짜, 시간, 산책 시간을 골라 요청을 보낸다</text>
 </g>
 <g id="S-012" transform="translate(2784 132)">
 <rect x="0" y="0" width="390" height="844" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
@@ -270,8 +276,9 @@
 <text x="3202" y="407" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="400" fill="#222222">[추정] Q-010</text>
 </g>
 <g id="S-013 할 일">
-<text x="3470" y="60" font-family="Noto Sans KR, sans-serif" font-size="20" font-weight="700" fill="#222222">S-013 요청함</text>
-<text x="3470" y="84" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#222222">할 일: 보낸 요청과 받은 요청의 상태를 확인한다</text>
+<rect x="3470" y="40" width="390" height="62" rx="4" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
+<text x="3482" y="68" font-family="Noto Sans KR, sans-serif" font-size="20" font-weight="700" fill="#222222">S-013 요청함</text>
+<text x="3482" y="91" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#222222">할 일: 보낸 요청과 받은 요청의 상태를 확인한다</text>
 </g>
 <g id="S-013" transform="translate(3470 132)">
 <rect x="0" y="0" width="390" height="844" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
@@ -331,8 +338,9 @@
 <text x="3888" y="294" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="400" fill="#222222">산책자가 볼 때</text>
 </g>
 <g id="S-015 할 일">
-<text x="4156" y="60" font-family="Noto Sans KR, sans-serif" font-size="20" font-weight="700" fill="#222222">S-015 받은 요청 상세</text>
-<text x="4156" y="84" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#222222">할 일: 보호자가 산책자를 살펴보고 수락하거나 거절한다</text>
+<rect x="4156" y="40" width="390" height="62" rx="4" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
+<text x="4168" y="68" font-family="Noto Sans KR, sans-serif" font-size="20" font-weight="700" fill="#222222">S-015 받은 요청 상세</text>
+<text x="4168" y="91" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#222222">할 일: 보호자가 산책자를 살펴보고 수락하거나 거절한다</text>
 </g>
 <g id="S-015" transform="translate(4156 132)">
 <rect x="0" y="0" width="390" height="844" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
@@ -399,8 +407,9 @@
 <text x="4574" y="373" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="400" fill="#222222">[추정] Q-010</text>
 </g>
 <g id="S-014 할 일">
-<text x="4842" y="60" font-family="Noto Sans KR, sans-serif" font-size="20" font-weight="700" fill="#222222">S-014 요청 결과</text>
-<text x="4842" y="84" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#222222">할 일: 산책자가 요청이 수락됐는지 확인한다</text>
+<rect x="4842" y="40" width="390" height="62" rx="4" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
+<text x="4854" y="68" font-family="Noto Sans KR, sans-serif" font-size="20" font-weight="700" fill="#222222">S-014 요청 결과</text>
+<text x="4854" y="91" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#222222">할 일: 산책자가 요청이 수락됐는지 확인한다</text>
 </g>
 <g id="S-014" transform="translate(4842 132)">
 <rect x="0" y="0" width="390" height="844" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
@@ -460,8 +469,9 @@
 <text x="5260" y="328" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="400" fill="#222222">Q-005</text>
 </g>
 <g id="S-003 할 일">
-<text x="40" y="1096" font-family="Noto Sans KR, sans-serif" font-size="20" font-weight="700" fill="#222222">S-003 반려견 프로필 만들기</text>
-<text x="40" y="1120" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#222222">할 일: 보호자가 산책을 맡길 반려견을 등록한다</text>
+<rect x="40" y="1076" width="390" height="62" rx="4" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
+<text x="52" y="1104" font-family="Noto Sans KR, sans-serif" font-size="20" font-weight="700" fill="#222222">S-003 반려견 프로필 만들기</text>
+<text x="52" y="1127" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#222222">할 일: 보호자가 산책을 맡길 반려견을 등록한다</text>
 </g>
 <g id="S-003" transform="translate(40 1168)">
 <rect x="0" y="0" width="390" height="844" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
@@ -506,8 +516,9 @@
 <text x="458" y="1392" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="400" fill="#222222">[추정] 로그인 뒤 첫 화면</text>
 </g>
 <g id="S-020 할 일">
-<text x="726" y="1096" font-family="Noto Sans KR, sans-serif" font-size="20" font-weight="700" fill="#222222">S-020 내 산책</text>
-<text x="726" y="1120" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#222222">할 일: 예정, 진행 중, 지난 산책을 찾아 연다</text>
+<rect x="726" y="1076" width="390" height="62" rx="4" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
+<text x="738" y="1104" font-family="Noto Sans KR, sans-serif" font-size="20" font-weight="700" fill="#222222">S-020 내 산책</text>
+<text x="738" y="1127" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#222222">할 일: 예정, 진행 중, 지난 산책을 찾아 연다</text>
 </g>
 <g id="S-020" transform="translate(726 1168)">
 <rect x="0" y="0" width="390" height="844" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
@@ -570,8 +581,9 @@
 <text x="1144" y="1268" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="400" fill="#222222">[추정] 산책자만</text>
 </g>
 <g id="S-021 할 일">
-<text x="1412" y="1096" font-family="Noto Sans KR, sans-serif" font-size="20" font-weight="700" fill="#222222">S-021 산책 중</text>
-<text x="1412" y="1120" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#222222">할 일: 산책자가 사진과 경로를 남기고 산책을 끝낸다</text>
+<rect x="1412" y="1076" width="390" height="62" rx="4" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
+<text x="1424" y="1104" font-family="Noto Sans KR, sans-serif" font-size="20" font-weight="700" fill="#222222">S-021 산책 중</text>
+<text x="1424" y="1127" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#222222">할 일: 산책자가 사진과 경로를 남기고 산책을 끝낸다</text>
 </g>
 <g id="S-021" transform="translate(1412 1168)">
 <rect x="0" y="0" width="390" height="844" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
@@ -622,8 +634,9 @@
 <text x="1830" y="1285" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="400" fill="#222222">[추정] 끝내면 위치를 더 받지 않음</text>
 </g>
 <g id="S-022 할 일">
-<text x="2098" y="1096" font-family="Noto Sans KR, sans-serif" font-size="20" font-weight="700" fill="#222222">S-022 산책 기록 상세</text>
-<text x="2098" y="1120" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#222222">할 일: 보호자가 산책 사진과 경로를 본다</text>
+<rect x="2098" y="1076" width="390" height="62" rx="4" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
+<text x="2110" y="1104" font-family="Noto Sans KR, sans-serif" font-size="20" font-weight="700" fill="#222222">S-022 산책 기록 상세</text>
+<text x="2110" y="1127" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#222222">할 일: 보호자가 산책 사진과 경로를 본다</text>
 </g>
 <g id="S-022" transform="translate(2098 1168)">
 <rect x="0" y="0" width="390" height="844" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
@@ -671,8 +684,9 @@
 <text x="2516" y="1206" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="400" fill="#222222">[추정]</text>
 </g>
 <g id="S-030 할 일">
-<text x="2784" y="1096" font-family="Noto Sans KR, sans-serif" font-size="20" font-weight="700" fill="#222222">S-030 내 정보</text>
-<text x="2784" y="1120" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#222222">할 일: 프로필과 반려견, 알림 설정을 찾아 고친다</text>
+<rect x="2784" y="1076" width="390" height="62" rx="4" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
+<text x="2796" y="1104" font-family="Noto Sans KR, sans-serif" font-size="20" font-weight="700" fill="#222222">S-030 내 정보</text>
+<text x="2796" y="1127" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#222222">할 일: 프로필과 반려견, 알림 설정을 찾아 고친다</text>
 </g>
 <g id="S-030" transform="translate(2784 1168)">
 <rect x="0" y="0" width="390" height="844" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
@@ -722,8 +736,9 @@
 <text x="3202" y="1206" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="400" fill="#222222">[추정] 고치는 화면은 IA에 없음</text>
 </g>
 <g id="S-031 할 일">
-<text x="3470" y="1096" font-family="Noto Sans KR, sans-serif" font-size="20" font-weight="700" fill="#222222">S-031 알림 설정</text>
-<text x="3470" y="1120" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#222222">할 일: 받을 알림을 켜고 끈다</text>
+<rect x="3470" y="1076" width="390" height="62" rx="4" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
+<text x="3482" y="1104" font-family="Noto Sans KR, sans-serif" font-size="20" font-weight="700" fill="#222222">S-031 알림 설정</text>
+<text x="3482" y="1127" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#222222">할 일: 받을 알림을 켜고 끈다</text>
 </g>
 <g id="S-031" transform="translate(3470 1168)">
 <rect x="0" y="0" width="390" height="844" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
@@ -762,8 +777,9 @@
 <text x="3888" y="1206" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="400" fill="#222222">[추정]</text>
 </g>
 <g id="S-032 할 일">
-<text x="4156" y="1096" font-family="Noto Sans KR, sans-serif" font-size="20" font-weight="700" fill="#222222">S-032 알림 목록</text>
-<text x="4156" y="1120" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#222222">할 일: 놓친 알림을 다시 보고 해당 화면으로 간다</text>
+<rect x="4156" y="1076" width="390" height="62" rx="4" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
+<text x="4168" y="1104" font-family="Noto Sans KR, sans-serif" font-size="20" font-weight="700" fill="#222222">S-032 알림 목록</text>
+<text x="4168" y="1127" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#222222">할 일: 놓친 알림을 다시 보고 해당 화면으로 간다</text>
 </g>
 <g id="S-032" transform="translate(4156 1168)">
 <rect x="0" y="0" width="390" height="844" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
@@ -795,8 +811,9 @@
 <text x="4574" y="1330" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="400" fill="#222222">산책자에게 온 것</text>
 </g>
 <g id="S-090 할 일">
-<text x="4842" y="1096" font-family="Noto Sans KR, sans-serif" font-size="20" font-weight="700" fill="#222222">S-090 오류</text>
-<text x="4842" y="1120" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#222222">할 일: 무엇이 안 됐는지 보고 다시 시도한다</text>
+<rect x="4842" y="1076" width="390" height="62" rx="4" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
+<text x="4854" y="1104" font-family="Noto Sans KR, sans-serif" font-size="20" font-weight="700" fill="#222222">S-090 오류</text>
+<text x="4854" y="1127" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#222222">할 일: 무엇이 안 됐는지 보고 다시 시도한다</text>
 </g>
 <g id="S-090" transform="translate(4842 1168)">
 <rect x="0" y="0" width="390" height="844" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>

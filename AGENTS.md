@@ -22,7 +22,7 @@
 |-|-|-|-|
 | Claude Code | `.claude/skills/` | MCP로 쓰기 가능 (Full 좌석 + 파일 편집 권한) | 가능 |
 | Codex | `.agents/skills/` | MCP로 쓰기 가능 (같은 조건) | 가능 |
-| Aside | `.agents/skills/` | MCP 연결 안 됨. 로그인된 브라우저에서 파일을 열어 그린다 (미시험) | push·PR 불가. 바뀐 파일 목록을 남기고 PR은 Claude Code·Codex가 올린다 |
+| Aside | `.agents/skills/` | MCP 연결 안 됨. 로그인된 브라우저에서 파일을 열고 플러그인 코드를 실행해 그린다 (길 2-B, 됨. 12/21 시험) | push·PR 불가. 바뀐 파일 목록을 남기고 PR은 Claude Code·Codex가 올린다 |
 
 - 스크립트는 `node`만으로 돈다. npm 의존성을 추가하지 않는다.
 - Aside에서 git 명령이 필요하면 그 컴퓨터의 Xcode 경로 문제로 앞에 `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer`를 붙여야 할 수 있다.

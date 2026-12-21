@@ -2,7 +2,7 @@
   "설명": "build-figma.mjs가 만든 파일 목록. 손으로 고치지 않는다",
   "files": {
     "figma/flow-F-002.js": "d55c588183be9973",
-    "figma/wireframes-01.js": "33cf3c9bb20720cd",
+    "figma/wireframes-01.js": "0af6c0b2a27bbfd0",
     "flows/F-002.svg": "f881f7df2e427e17",
     "wireframes/S-001.svg": "200ad502e335c4e8",
     "wireframes/S-002.svg": "8971f82f0f3d3432",
@@ -20,6 +20,6 @@
     "wireframes/S-031.svg": "1697b05e607c3d22",
     "wireframes/S-032.svg": "7578426ba6611c91",
     "wireframes/S-090.svg": "3709968305c2496b",
-    "wireframes/board.svg": "6f3889765c148e89"
+    "wireframes/board.svg": "086c784340c33808"
   }
 }

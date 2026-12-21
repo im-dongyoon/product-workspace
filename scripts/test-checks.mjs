@@ -6,6 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { textW } from '../.agents/skills/wireframe/scripts/draw.mjs';
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pw-test-'));
@@ -39,6 +40,9 @@ test('1', '모든 양식의 주석이 중간에 닫히지 않음', () => {
   const bad = all.filter(p => fs.readFileSync(p, 'utf8').replace(/<!--[\s\S]*?-->/g, '').replace(/```[\s\S]*?```/g, '').includes('-->')); must(!bad.length, `주석이 일찍 닫힘: ${bad.map(p => path.relative(repo, p))}`); return `양식 ${all.length}개`;
 });
 test('1', '주석 안 화살표 때문에 일찍 닫힌 주석', () => { edit(FLOW, '```mermaid', "<!-- 예: -->|'완료' 누름| 처럼 적는다 -->\n```mermaid"); return caught('기획', /P-10/); });
+test('1', '여러 줄 주석이 화살표 때문에 일찍 닫힘', () => { edit(FLOW, '```mermaid', "<!--\n선은 이렇게 적는다: A --> B\n\n나머지 설명\n-->\n\n```mermaid"); return caught('기획', /P-10/); });
+test('1', '본문의 화살표는 주석이 아님', () => { put(OV, `${get(OV)}\n가입 --> 결과 확인\n`); passes('기획'); });
+test('1', '제대로 닫힌 주석 뒤 본문의 화살표도 주석이 아님', () => { put(OV, `${get(OV)}\n<!-- 메모 -->\n가입 --> 결과 확인\n\n가입 -->\n결과 확인\n\n<!-- 메모 --> 요청 --> 수락\n`); passes('기획'); });
 
 // 2. 이름 없는 연결
 test('2', '화면 ID 없는 상자', () => { edit(FLOW, 'B[S-001 시작]', 'B[시작 화면]'); edit(FLOW, "B -->|'시작하기' 누름|", 'B -->'); return caught('기획', /P-08.*시작 화면/); });
@@ -82,6 +86,15 @@ test('+', '줄 끝이 CRLF여도 결과가 같음', () => {
   must(clean.includes('Q-'), '기준 결과가 비어 있음'); must(run('다음질문').out === clean, '다음 질문 목록이 달라짐'); ['기획', 'IA', '와이어'].forEach(c => passes(c));
 });
 test('+', 'SVG 안의 id가 겹치지 않음', () => { for (const d of ['wireframes', 'flows']) for (const f of fs.readdirSync(P(`exports/${d}`)).filter(f => f.endsWith('.svg'))) { const ids = [...get(`exports/${d}/${f}`).matchAll(/ id="([^"]+)"/g)].map(m => m[1]); const dup = ids.filter((x, i) => ids.indexOf(x) !== i); must(!dup.length, `${f}: ${[...new Set(dup)].slice(0, 3).join(', ')} 겹침`); } });
+test('+', '프레임 밖 글은 모두 채운 상자 위에 있음 (피그마 코드, SVG)', () => {
+  // 캔버스 배경이 어두워도 읽혀야 한다. 글의 자리를 다 덮는 채운 상자가 같은 묶음에서 먼저 그려졌는지 본다
+  let texts = 0; const bad = [];
+  const look = (where, items) => { const boxes = []; for (const i of items) { if (i[0] === 'r' && i[6]) boxes.push(i); else if (i[0] === 'g') look(where, i[2]); else if (i[0] === 't') { texts++; if (!boxes.some(b => b[1] <= i[1] && b[1] + b[3] >= i[1] + textW(i[6], i[3]) && b[2] <= i[2] - i[3] && b[2] + b[4] >= i[2] + i[3] * 0.35)) bad.push(`${where} '${i[6]}'`); } } };
+  for (const f of fs.readdirSync(P('exports/figma'))) for (const u of JSON.parse(get(`exports/figma/${f}`).match(/^const UNITS = (.*);$/m)[1])) look(f, u.items);
+  const heads = [...get('exports/wireframes/board.svg').matchAll(/<g id="(S-\d{3}[^"]* 할 일)">\n(.*)/g)];
+  for (const [, id, first] of heads) if (!/^<rect .*fill="#FFFFFF"/.test(first)) bad.push(`board.svg '${id}'`);
+  must(heads.length && texts, '볼 글이 없음'); must(!bad.length, `바탕 없는 글 ${bad.length}개. 예: ${bad[0]}`); return `글 ${texts}개, board.svg 화면 ${heads.length}개`;
+});
 
 fs.rmSync(tmp, { recursive: true, force: true });
 console.log(`\n시험 ${n}개 · 통과 ${n - fail} · 실패 ${fail}`);
