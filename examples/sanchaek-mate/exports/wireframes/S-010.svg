@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844">
+<g id="S-010" transform="translate(0 0)">
+<rect x="0" y="0" width="390" height="844" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
+<g id="S-010 상단바">
+<text x="156" y="78" font-family="Noto Sans KR, sans-serif" font-size="16" font-weight="700" fill="#222222">근처 반려견</text>
+<rect x="290" y="58" width="84" height="28" rx="14" fill="none" stroke="#8A8A8A" stroke-width="1"/>
+<text x="298" y="76" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="400" fill="#222222">알림 → S-032</text>
+<polyline points="0,100 390,100" fill="none" stroke="#BDBDBD" stroke-width="1.5"/>
+</g>
+<g id="S-010 글 마포구">
+<text x="20" y="134" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#222222">마포구</text>
+</g>
+<g id="S-010 카드 반려견 카드">
+<rect x="20" y="158" width="350" height="84" rx="8" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
+<rect x="32" y="170" width="60" height="60" fill="#EFEFEF" stroke="#BDBDBD" stroke-width="1"/>
+<polyline points="32,170 92,230" fill="none" stroke="#BDBDBD" stroke-width="1.5"/>
+<polyline points="92,170 32,230" fill="none" stroke="#BDBDBD" stroke-width="1.5"/>
+<text x="104" y="190" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="700" fill="#222222">반려견 카드</text>
+<rect x="104" y="204" width="140" height="8" rx="4" fill="#EFEFEF"/>
+<rect x="104" y="218" width="88" height="8" rx="4" fill="#EFEFEF"/>
+<text x="314" y="190" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="400" fill="#8A8A8A">→ S-011</text>
+<rect x="20" y="254" width="350" height="84" rx="8" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
+<rect x="32" y="266" width="60" height="60" fill="#EFEFEF" stroke="#BDBDBD" stroke-width="1"/>
+<polyline points="32,266 92,326" fill="none" stroke="#BDBDBD" stroke-width="1.5"/>
+<polyline points="92,266 32,326" fill="none" stroke="#BDBDBD" stroke-width="1.5"/>
+<text x="104" y="286" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="700" fill="#222222">반려견 카드</text>
+<rect x="104" y="300" width="140" height="8" rx="4" fill="#EFEFEF"/>
+<rect x="104" y="314" width="88" height="8" rx="4" fill="#EFEFEF"/>
+<text x="314" y="286" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="400" fill="#8A8A8A">→ S-011</text>
+<rect x="20" y="350" width="350" height="84" rx="8" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
+<rect x="32" y="362" width="60" height="60" fill="#EFEFEF" stroke="#BDBDBD" stroke-width="1"/>
+<polyline points="32,362 92,422" fill="none" stroke="#BDBDBD" stroke-width="1.5"/>
+<polyline points="92,362 32,422" fill="none" stroke="#BDBDBD" stroke-width="1.5"/>
+<text x="104" y="382" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="700" fill="#222222">반려견 카드</text>
+<rect x="104" y="396" width="140" height="8" rx="4" fill="#EFEFEF"/>
+<rect x="104" y="410" width="88" height="8" rx="4" fill="#EFEFEF"/>
+<text x="314" y="382" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="400" fill="#8A8A8A">→ S-011</text>
+</g>
+<g id="S-010 탭바">
+<rect x="0" y="772" width="390" height="72" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
+<rect x="39" y="784" width="20" height="20" rx="4" fill="#222222" stroke="#8A8A8A" stroke-width="1"/>
+<text x="27" y="822" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="700" fill="#222222">산책 찾기</text>
+<text x="31" y="836" font-family="Noto Sans KR, sans-serif" font-size="9" font-weight="400" fill="#8A8A8A">→ S-010</text>
+<rect x="136" y="784" width="20" height="20" rx="4" fill="#EFEFEF" stroke="#8A8A8A" stroke-width="1"/>
+<text x="131" y="822" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="400" fill="#222222">요청함</text>
+<text x="128" y="836" font-family="Noto Sans KR, sans-serif" font-size="9" font-weight="400" fill="#8A8A8A">→ S-013</text>
+<rect x="234" y="784" width="20" height="20" rx="4" fill="#EFEFEF" stroke="#8A8A8A" stroke-width="1"/>
+<text x="227" y="822" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="400" fill="#222222">내 산책</text>
+<text x="226" y="836" font-family="Noto Sans KR, sans-serif" font-size="9" font-weight="400" fill="#8A8A8A">→ S-020</text>
+<rect x="331" y="784" width="20" height="20" rx="4" fill="#EFEFEF" stroke="#8A8A8A" stroke-width="1"/>
+<text x="324" y="822" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="400" fill="#222222">내 정보</text>
+<text x="323" y="836" font-family="Noto Sans KR, sans-serif" font-size="9" font-weight="400" fill="#8A8A8A">→ S-030</text>
+</g>
+</g>
+</svg>

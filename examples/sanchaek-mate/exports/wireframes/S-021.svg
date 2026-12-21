@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844">
+<g id="S-021" transform="translate(0 0)">
+<rect x="0" y="0" width="390" height="844" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
+<g id="S-021 상단바">
+<text x="16" y="78" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#8A8A8A">← 뒤로</text>
+<text x="171" y="78" font-family="Noto Sans KR, sans-serif" font-size="16" font-weight="700" fill="#222222">산책 중</text>
+<polyline points="0,100 390,100" fill="none" stroke="#BDBDBD" stroke-width="1.5"/>
+</g>
+<g id="S-021 지도 지금까지의 경로">
+<rect x="20" y="120" width="350" height="220" fill="#EFEFEF" stroke="#BDBDBD" stroke-width="1"/>
+<polyline points="20,120 370,340" fill="none" stroke="#BDBDBD" stroke-width="1.5"/>
+<polyline points="370,120 20,340" fill="none" stroke="#BDBDBD" stroke-width="1.5"/>
+<rect x="131" y="218" width="129" height="24" fill="#FFFFFF"/>
+<text x="138" y="234" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="400" fill="#222222">지도: 지금까지의 경로</text>
+</g>
+<g id="S-021 보조 버튼 사진 남기기">
+<rect x="20" y="356" width="350" height="52" rx="8" fill="#FFFFFF" stroke="#222222" stroke-width="1"/>
+<text x="158" y="387" font-family="Noto Sans KR, sans-serif" font-size="15" font-weight="700" fill="#222222">사진 남기기</text>
+</g>
+<g id="S-021 버튼 산책 끝내기">
+<rect x="20" y="424" width="350" height="52" rx="8" fill="#222222"/>
+<text x="158" y="455" font-family="Noto Sans KR, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">산책 끝내기</text>
+<text x="314" y="455" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="400" fill="#D0D0D0">→ S-022</text>
+</g>
+<g id="S-021 탭바">
+<rect x="0" y="772" width="390" height="72" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
+<rect x="39" y="784" width="20" height="20" rx="4" fill="#EFEFEF" stroke="#8A8A8A" stroke-width="1"/>
+<text x="27" y="822" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="400" fill="#222222">산책 찾기</text>
+<text x="31" y="836" font-family="Noto Sans KR, sans-serif" font-size="9" font-weight="400" fill="#8A8A8A">→ S-010</text>
+<rect x="136" y="784" width="20" height="20" rx="4" fill="#EFEFEF" stroke="#8A8A8A" stroke-width="1"/>
+<text x="131" y="822" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="400" fill="#222222">요청함</text>
+<text x="128" y="836" font-family="Noto Sans KR, sans-serif" font-size="9" font-weight="400" fill="#8A8A8A">→ S-013</text>
+<rect x="234" y="784" width="20" height="20" rx="4" fill="#222222" stroke="#8A8A8A" stroke-width="1"/>
+<text x="227" y="822" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="700" fill="#222222">내 산책</text>
+<text x="226" y="836" font-family="Noto Sans KR, sans-serif" font-size="9" font-weight="400" fill="#8A8A8A">→ S-020</text>
+<rect x="331" y="784" width="20" height="20" rx="4" fill="#EFEFEF" stroke="#8A8A8A" stroke-width="1"/>
+<text x="324" y="822" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="400" fill="#222222">내 정보</text>
+<text x="323" y="836" font-family="Noto Sans KR, sans-serif" font-size="9" font-weight="400" fill="#8A8A8A">→ S-030</text>
+</g>
+</g>
+</svg>

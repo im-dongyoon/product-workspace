@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const root = path.resolve(process.argv[2] || '.');
-const read = (p) => { try { return fs.readFileSync(path.join(root, p), 'utf8'); } catch { return null; } };
+const read = (p) => { try { return fs.readFileSync(path.join(root, p), 'utf8').replace(/\r\n/g, '\n'); } catch { return null; } };
 const list = (dir) => { try { return fs.readdirSync(path.join(root, dir)).filter(f => f.endsWith('.md') && !f.startsWith('_')); } catch { return []; } };
 
 const findings = [];
@@ -48,7 +48,7 @@ const flows = list('product/flows').map(f => {
   const blocks = [...text.matchAll(/```mermaid([\s\S]*?)```/g)].map(m => m[1]).join('\n');
   return {
     file: f,
-    ids: [...new Set(blocks.match(/S-\d{3}/g) || [])],
+    ids: [...new Set(blocks.match(/\bS-\d+/g) || [])],
     candidates: [...blocks.matchAll(/\[\[새 화면 후보:\s*([^\]]+)\]\]/g)].map(m => m[1].trim()),
   };
 });

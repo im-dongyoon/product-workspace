@@ -9,7 +9,7 @@ description: 화면 구조(IA)를 만들거나 고친다. 최상위 이동 구�
 
 ## 1. 읽기
 1. `product/context.md`와 `project.config`: `platform`(app | web | both), `rules.common_screens`(필수 공통 화면). 화면 범위는 컨텍스트에 따라 다르다 (지식 5절)
-2. `product/context.md`, `product/overview.md`: 대상 사용자, 역할, 첫 출시 범위
+2. `product/context.md`, `product/overview.md`: 대상 사용자, 역할
 3. `product/features/*.md`: `release`가 '첫 출시'인 기능이 대상. 각 기능의 요구사항·9칸에서 사용자가 하는 일(과업)을 뽑는다
 4. `product/flows/*.md`: 화면 순서, `[[새 화면 후보: …]]`
 5. 기존 `design/ia.md`가 있으면 **고치기 모드**. 이미 붙은 화면 ID는 바꾸지 않는다
@@ -34,6 +34,7 @@ description: 화면 구조(IA)를 만들거나 고친다. 최상위 이동 구�
 ## 5. 유저플로우와 맞추기
 - 플로우의 `[[새 화면 후보: 이름]]`을 IA에 넣기로 했으면, 화면 ID를 붙이고 **같은 PR에서 플로우 노드도 ID로 바꾼다**
 - 넣을지 판단이 필요하면 디자인·기획 질문으로 남긴다
+- 와이어프레임 원본(`design/wireframes/`)이 있으면 바뀐 화면 이름·상위·종류를 맞추고 `check-wireframe.mjs`를 돌린다. IA가 확정되면 다음은 `wireframe` 스킬
 
 ## 6. 검사
 ```

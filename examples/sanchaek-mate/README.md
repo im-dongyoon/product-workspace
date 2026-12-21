@@ -1,14 +1,16 @@
 # 예시 프로젝트: 산책메이트 (가상)
 
-가상 회의 하나로 `kickoff` → `refine` 1라운드 → `ia`까지 돌린 상태. 스킬이 실제로 어떤 파일을 만드는지 보여 주려고 만든 예시다.
+가상 회의 하나로 `kickoff` → `refine` 1라운드 → `ia` → `prd`·`wireframe`까지 돌린 상태. 피그마에는 아직 그리지 않았다. 스킬이 실제로 어떤 파일을 만드는지 보여 주려고 만든 예시다.
 
 ## 흐름
 
 | 단계 | 입력 | 결과 |
 |-|-|-|
-| 1. `kickoff` | `product/meetings/M-001.md` (52분 아이디어 회의 전사본, 가상) | 제품 요약, 기능 6개, 결정 12개, 질문 8개 (Q-001~Q-006은 회의에서, Q-007·Q-008은 IA에서) |
-| 2. `refine` 1라운드 | Q-001 "후기를 첫 출시에 넣어요?" → 보기 1 (빼고 다음 단계로) | F-005 release 검토 → 다음, 제품 요약 첫 출시 표, D-010 기각, 새 질문 Q-009 |
+| 1. `kickoff` | `product/meetings/M-001.md` (52분 아이디어 회의 전사본, 가상) | 제품 요약, 기능 6개, 결정 12개, 질문 13개 (Q-001~Q-006은 회의에서, Q-007·Q-008은 IA에서, Q-010~Q-014는 목표·플로우·와이어프레임을 만들다가) |
+| 2. `refine` 1라운드 | Q-001 "후기를 첫 출시에 넣어요?" → 보기 1 (빼고 다음 단계로) | F-005 release 검토 → 다음, D-010 기각, 새 질문 Q-009 |
 | 3. `ia` | 기능 목록 + 유저플로우 F-002 | `design/ia.md` (화면 16, 탭 4) |
+| 4. `prd` | 제품 요약 + 기능 6개 | [`exports/prd.md`](exports/prd.md) |
+| 5. `wireframe` | IA + 유저플로우 F-002 | `design/wireframes/` 원본 16개 → [와이어프레임](exports/wireframes/board.svg), [플로우 차트](exports/flows/F-002.svg), 피그마용 코드 |
 
 ## 회의에서 뽑은 것 (kickoff 3절)
 
@@ -22,7 +24,7 @@
 | 가정 | 2 | 이웃이 대가 없이 산책자가 된다 (제품 요약 '위험'), 30분·1시간 산책이 많다 (Q-006) |
 | 숫자 | 3 | 40%(목표 후보), 8주(기간), 하루(응답 시한) |
 
-모든 인용 57개가 원문에 실제로 있는지 `scripts/check-product.mjs`가 확인했다 (P-03).
+모든 인용 59개가 원문에 실제로 있는지 `scripts/check-product.mjs`가 확인했다 (P-03).
 
 ## 파일
 
@@ -33,8 +35,11 @@
 | `product/meetings/M-001.md` | 회의 원문 (근거) |
 | `product/overview.md` | 제품 요약 |
 | `product/features/F-001~F-006.md` | 기능 스펙 (9칸은 근거 있는 칸만) |
-| `product/flows/F-002.md` | 유저플로우 |
+| `product/flows/F-002.md` | 유저플로우: 누르는 버튼 이름, 예외 화면 메모 |
 | `product/decisions.md` | 결정 기록 |
-| `product/questions/Q-001~Q-009.md` | 질문 (Q-001은 답함, 나머지 열림) |
+| `product/questions/Q-001~Q-014.md` | 질문 (Q-001은 답함, 나머지 열림) |
 | `design/ia.md` | IA |
+| `design/wireframes/S-000.md` | 와이어프레임 원본 |
+| `design/figma-links.md` | 피그마 프레임 기록 (아직 비어 있음) |
+| `exports/` | 스크립트가 만든 것: PRD, SVG, 피그마 코드, 만든 파일 목록 |
 | `checks.md` | 검사·질문 순위·영향 찾기 결과 |
