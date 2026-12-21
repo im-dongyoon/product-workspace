@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844">
+<g id="S-032" transform="translate(0 0)">
+<rect x="0" y="0" width="390" height="844" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
+<g id="상단바">
+<text x="16" y="78" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#8A8A8A">← 뒤로</text>
+<text x="180" y="78" font-family="Noto Sans KR, sans-serif" font-size="16" font-weight="700" fill="#222222">알림</text>
+<polyline points="0,100 390,100" fill="none" stroke="#BDBDBD" stroke-width="1.5"/>
+</g>
+<g id="목록 요청 알림">
+<text x="24" y="151" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#222222">요청 알림</text>
+<text x="314" y="151" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="400" fill="#8A8A8A">→ S-015</text>
+<polyline points="20,171 370,171" fill="none" stroke="#BDBDBD" stroke-width="1.5"/>
+</g>
+<g id="목록 결과 알림">
+<text x="24" y="219" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#222222">결과 알림</text>
+<text x="314" y="219" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="400" fill="#8A8A8A">→ S-014</text>
+<polyline points="20,239 370,239" fill="none" stroke="#BDBDBD" stroke-width="1.5"/>
+</g>
+</g>
+</svg>

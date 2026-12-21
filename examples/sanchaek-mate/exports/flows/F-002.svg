@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1384" height="1940" viewBox="0 0 1384 1940">
+<g id="플로우 F-002" transform="translate(0 0)">
+<rect x="0" y="0" width="1384" height="1940" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
+<text x="24" y="36" font-family="Noto Sans KR, sans-serif" font-size="20" font-weight="700" fill="#222222">F-002 산책 요청 유저플로우</text>
+<text x="24" y="56" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="400" fill="#8A8A8A">굵은 테두리: 화면 · 회색: 앱이 하는 일 · 점선 상자: 예외 메모, 조건, 정하지 않은 화면</text>
+<g id="연결선">
+<polyline points="706,114 706,197" fill="none" stroke="#8A8A8A" stroke-width="1.5"/>
+<polygon points="701,188 711,188 706,197" fill="#8A8A8A"/>
+<polyline points="706,261 706,360" fill="none" stroke="#8A8A8A" stroke-width="1.5"/>
+<polygon points="701,351 711,351 706,360" fill="#8A8A8A"/>
+<polyline points="706,424 706,525" fill="none" stroke="#8A8A8A" stroke-width="1.5"/>
+<polygon points="701,516 711,516 706,525" fill="#8A8A8A"/>
+<polyline points="706,589 706,688" fill="none" stroke="#8A8A8A" stroke-width="1.5"/>
+<polygon points="701,679 711,679 706,688" fill="#8A8A8A"/>
+<polyline points="706,752 706,851" fill="none" stroke="#8A8A8A" stroke-width="1.5"/>
+<polygon points="701,842 711,842 706,851" fill="#8A8A8A"/>
+<polyline points="706,915 706,1082" fill="none" stroke="#8A8A8A" stroke-width="1.5"/>
+<polygon points="701,1073 711,1073 706,1082" fill="#8A8A8A"/>
+<polyline points="649,1126 649,1140 155,1140 155,1243" fill="none" stroke="#8A8A8A" stroke-width="1.5"/>
+<polygon points="150,1234 160,1234 155,1243" fill="#8A8A8A"/>
+<polyline points="706,1126 706,1149 735,1149 735,1243" fill="none" stroke="#8A8A8A" stroke-width="1.5"/>
+<polygon points="730,1234 740,1234 735,1243" fill="#8A8A8A"/>
+<polyline points="764,1126 764,1158 1229,1158 1229,1243" fill="none" stroke="#8A8A8A" stroke-width="1.5"/>
+<polygon points="1224,1234 1234,1234 1229,1243" fill="#8A8A8A"/>
+<polyline points="697,1307 697,1323 595,1323 595,1451" fill="none" stroke="#8A8A8A" stroke-width="1.5"/>
+<polygon points="590,1442 600,1442 595,1451" fill="#8A8A8A"/>
+<polyline points="773,1307 773,1332 875,1332 875,1451" fill="none" stroke="#8A8A8A" stroke-width="1.5"/>
+<polygon points="870,1442 880,1442 875,1451" fill="#8A8A8A"/>
+<polyline points="633,1495 633,1529 837,1529 837,1673" fill="none" stroke="#8A8A8A" stroke-width="1.5"/>
+<polygon points="832,1664 842,1664 837,1673" fill="#8A8A8A"/>
+<polyline points="913,1495 913,1673" fill="none" stroke="#8A8A8A" stroke-width="1.5"/>
+<polygon points="908,1664 918,1664 913,1673" fill="#8A8A8A"/>
+<polyline points="557,1495 557,1547 315,1547 315,1673" fill="none" stroke="#8A8A8A" stroke-width="1.5"/>
+<polygon points="310,1664 320,1664 315,1673" fill="#8A8A8A"/>
+<polyline points="851,1495 851,1556 595,1556 595,1673" fill="none" stroke="#8A8A8A" stroke-width="1.5"/>
+<polygon points="590,1664 600,1664 595,1673" fill="#8A8A8A"/>
+<polyline points="1229,1287 1229,1341 1155,1341 1155,1451" fill="none" stroke="#8A8A8A" stroke-width="1.5"/>
+<polygon points="1150,1442 1160,1442 1155,1451" fill="#8A8A8A"/>
+<polyline points="155,1307 155,1451" fill="none" stroke="#8A8A8A" stroke-width="1.5"/>
+<polygon points="150,1442 160,1442 155,1451" fill="#8A8A8A"/>
+<polyline points="595,1737 595,1751 593,1751 593,1836" fill="none" stroke="#8A8A8A" stroke-width="1.5" stroke-dasharray="5 5"/>
+<polygon points="588,1827 598,1827 593,1836" fill="#8A8A8A"/>
+</g>
+<g id="누르는 버튼·행동">
+<rect x="660" y="326" width="93" height="20" fill="#FFFFFF"/>
+<text x="664" y="340" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700" fill="#222222">'시작하기' 누름</text>
+<rect x="660" y="491" width="93" height="20" fill="#FFFFFF"/>
+<text x="664" y="505" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700" fill="#222222">'가입하기' 누름</text>
+<rect x="652" y="654" width="108" height="20" fill="#FFFFFF"/>
+<text x="657" y="668" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700" fill="#222222">'반려견 카드' 누름</text>
+<rect x="658" y="817" width="96" height="20" fill="#FFFFFF"/>
+<text x="663" y="831" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700" fill="#222222">'산책 요청' 누름</text>
+<rect x="652" y="1048" width="108" height="20" fill="#FFFFFF"/>
+<text x="657" y="1062" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700" fill="#222222">'요청 보내기' 누름</text>
+<rect x="83" y="1209" width="144" height="20" fill="#FFFFFF"/>
+<text x="88" y="1223" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700" fill="#222222">산책자가 보는 화면 [추정]</text>
+<rect x="663" y="1209" width="144" height="20" fill="#FFFFFF"/>
+<text x="668" y="1223" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700" fill="#222222">보호자가 '요청 알림' 누름</text>
+<rect x="1180" y="1209" width="98" height="20" fill="#FFFFFF"/>
+<text x="1185" y="1223" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700" fill="#222222">하루 동안 답 없음</text>
+<rect x="560" y="1417" width="71" height="20" fill="#FFFFFF"/>
+<text x="565" y="1431" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700" fill="#222222">'수락' 누름</text>
+<rect x="840" y="1417" width="71" height="20" fill="#FFFFFF"/>
+<text x="845" y="1431" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700" fill="#222222">'거절' 누름</text>
+<rect x="808" y="1607" width="58" height="52" fill="#FFFFFF"/>
+<text x="815" y="1621" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700" fill="#222222">보호자가</text>
+<text x="813" y="1637" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700" fill="#222222">보는 화면</text>
+<text x="819" y="1653" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700" fill="#222222">[추정]</text>
+<rect x="884" y="1607" width="58" height="52" fill="#FFFFFF"/>
+<text x="891" y="1621" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700" fill="#222222">보호자가</text>
+<text x="889" y="1637" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700" fill="#222222">보는 화면</text>
+<text x="895" y="1653" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700" fill="#222222">[추정]</text>
+<rect x="243" y="1623" width="144" height="36" fill="#FFFFFF"/>
+<text x="248" y="1637" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700" fill="#222222">산책자가 '결과 알림' 누름</text>
+<text x="297" y="1653" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700" fill="#222222">[추정]</text>
+<rect x="523" y="1623" width="144" height="36" fill="#FFFFFF"/>
+<text x="528" y="1637" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700" fill="#222222">산책자가 '결과 알림' 누름</text>
+<text x="577" y="1653" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700" fill="#222222">[추정]</text>
+<rect x="1083" y="1401" width="144" height="36" fill="#FFFFFF"/>
+<text x="1088" y="1415" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700" fill="#222222">산책자가 '결과 알림' 누름</text>
+<text x="1137" y="1431" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700" fill="#222222">[추정]</text>
+<rect x="107" y="1417" width="96" height="20" fill="#FFFFFF"/>
+<text x="112" y="1431" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700" fill="#222222">'보낸 요청' 누름</text>
+<rect x="557" y="1802" width="73" height="20" fill="#FFFFFF"/>
+<text x="562" y="1816" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700" fill="#222222">Q-005 미정</text>
+</g>
+<g id="앱 시작">
+<rect x="591" y="70" width="230" height="44" rx="22" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="1"/>
+<text x="685" y="96" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#222222">앱 시작</text>
+</g>
+<g id="S-001 시작">
+<rect x="591" y="197" width="230" height="64" rx="8" fill="#FFFFFF" stroke="#222222" stroke-width="1"/>
+<text x="605" y="223" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="400" fill="#8A8A8A">S-001</text>
+<text x="605" y="245" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="700" fill="#222222">시작</text>
+</g>
+<g id="S-002 가입">
+<rect x="591" y="360" width="230" height="64" rx="8" fill="#FFFFFF" stroke="#222222" stroke-width="1"/>
+<text x="605" y="386" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="400" fill="#8A8A8A">S-002</text>
+<text x="605" y="408" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="700" fill="#222222">가입</text>
+</g>
+<g id="예외 메모 S-002">
+<rect x="835" y="360" width="200" height="60" rx="4" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="845" y="378" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="700" fill="#222222">예외 · 입력 실수</text>
+<text x="845" y="394" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="400" fill="#222222">잘못 적은 칸 바로 아래에 고칠 점</text>
+<text x="845" y="410" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="400" fill="#222222">[추정]</text>
+</g>
+<g id="S-010 근처 반려견">
+<rect x="591" y="525" width="230" height="64" rx="8" fill="#FFFFFF" stroke="#222222" stroke-width="1"/>
+<text x="605" y="551" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="400" fill="#8A8A8A">S-010</text>
+<text x="605" y="573" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="700" fill="#222222">근처 반려견</text>
+</g>
+<g id="예외 메모 S-010">
+<rect x="835" y="525" width="200" height="44" rx="4" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="845" y="543" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="700" fill="#222222">예외 · 결과 없음</text>
+<text x="845" y="559" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="400" fill="#222222">근처에 반려견이 없다는 안내 [추정]</text>
+</g>
+<g id="S-011 반려견 프로필">
+<rect x="591" y="688" width="230" height="64" rx="8" fill="#FFFFFF" stroke="#222222" stroke-width="1"/>
+<text x="605" y="714" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="400" fill="#8A8A8A">S-011</text>
+<text x="605" y="736" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="700" fill="#222222">반려견 프로필</text>
+</g>
+<g id="S-012 산책 요청 보내기">
+<rect x="591" y="851" width="230" height="64" rx="8" fill="#FFFFFF" stroke="#222222" stroke-width="1"/>
+<text x="605" y="877" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="400" fill="#8A8A8A">S-012</text>
+<text x="605" y="899" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="700" fill="#222222">산책 요청 보내기</text>
+</g>
+<g id="예외 메모 S-012">
+<rect x="835" y="851" width="200" height="60" rx="4" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="845" y="869" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="700" fill="#222222">예외 · 입력 실수</text>
+<text x="845" y="885" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="400" fill="#222222">지난 날짜·시간을 고르면 보내기 전에</text>
+<text x="845" y="901" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="400" fill="#222222">안내 [추정]</text>
+<rect x="835" y="917" width="200" height="60" rx="4" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="845" y="935" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="700" fill="#222222">예외 · 서버 오류</text>
+<text x="845" y="951" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="400" fill="#222222">요청을 못 보냈다는 안내와 다시</text>
+<text x="845" y="967" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="400" fill="#222222">보내기. 고른 내용은 그대로 둠 [추정]</text>
+</g>
+<g id="요청 저장 · 보호자에게 알림">
+<rect x="591" y="1082" width="230" height="44" fill="#EFEFEF" stroke="#8A8A8A" stroke-width="1"/>
+<text x="623" y="1108" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#555555">요청 저장 · 보호자에게 알림</text>
+</g>
+<g id="S-013 요청함 · 보낸 뒤">
+<rect x="40" y="1243" width="230" height="64" rx="8" fill="#FFFFFF" stroke="#222222" stroke-width="1"/>
+<text x="54" y="1269" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="400" fill="#8A8A8A">S-013</text>
+<text x="54" y="1291" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="700" fill="#222222">요청함 · 보낸 뒤</text>
+</g>
+<g id="S-015 받은 요청 상세">
+<rect x="620" y="1243" width="230" height="64" rx="8" fill="#FFFFFF" stroke="#222222" stroke-width="1"/>
+<text x="634" y="1269" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="400" fill="#8A8A8A">S-015</text>
+<text x="634" y="1291" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="700" fill="#222222">받은 요청 상세</text>
+</g>
+<g id="예외 메모 S-015">
+<rect x="864" y="1243" width="200" height="60" rx="4" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="874" y="1261" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="700" fill="#222222">예외 · 늦게 열어 봄</text>
+<text x="874" y="1277" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="400" fill="#222222">이미 자동 취소된 요청이라는 안내</text>
+<text x="874" y="1293" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="400" fill="#222222">[추정]</text>
+</g>
+<g id="요청 자동 취소">
+<rect x="1114" y="1243" width="230" height="44" fill="#EFEFEF" stroke="#8A8A8A" stroke-width="1"/>
+<text x="1186" y="1269" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#555555">요청 자동 취소</text>
+</g>
+<g id="매칭됨">
+<rect x="480" y="1451" width="230" height="44" fill="#EFEFEF" stroke="#8A8A8A" stroke-width="1"/>
+<text x="575" y="1477" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#555555">매칭됨</text>
+</g>
+<g id="거절됨">
+<rect x="760" y="1451" width="230" height="44" fill="#EFEFEF" stroke="#8A8A8A" stroke-width="1"/>
+<text x="855" y="1477" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#555555">거절됨</text>
+</g>
+<g id="S-013 요청함 · 답한 뒤">
+<rect x="760" y="1673" width="230" height="64" rx="8" fill="#FFFFFF" stroke="#222222" stroke-width="1"/>
+<text x="774" y="1699" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="400" fill="#8A8A8A">S-013</text>
+<text x="774" y="1721" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="700" fill="#222222">요청함 · 답한 뒤</text>
+</g>
+<g id="S-014 요청 결과 · 수락">
+<rect x="200" y="1673" width="230" height="64" rx="8" fill="#FFFFFF" stroke="#222222" stroke-width="1"/>
+<text x="214" y="1699" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="400" fill="#8A8A8A">S-014</text>
+<text x="214" y="1721" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="700" fill="#222222">요청 결과 · 수락</text>
+</g>
+<g id="S-014 요청 결과 · 거절">
+<rect x="480" y="1673" width="230" height="64" rx="8" fill="#FFFFFF" stroke="#222222" stroke-width="1"/>
+<text x="494" y="1699" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="400" fill="#8A8A8A">S-014</text>
+<text x="494" y="1721" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="700" fill="#222222">요청 결과 · 거절</text>
+</g>
+<g id="S-014 요청 결과 · 자동 취소">
+<rect x="1040" y="1451" width="230" height="64" rx="8" fill="#FFFFFF" stroke="#222222" stroke-width="1"/>
+<text x="1054" y="1477" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="400" fill="#8A8A8A">S-014</text>
+<text x="1054" y="1499" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="700" fill="#222222">요청 결과 · 자동 취소</text>
+</g>
+<g id="S-014 요청 결과 · 지금 상태">
+<rect x="40" y="1451" width="230" height="64" rx="8" fill="#FFFFFF" stroke="#222222" stroke-width="1"/>
+<text x="54" y="1477" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="400" fill="#8A8A8A">S-014</text>
+<text x="54" y="1499" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="700" fill="#222222">요청 결과 · 지금 상태</text>
+</g>
+<g id="새 화면 후보: 거절 시 근처 반려견 추천">
+<rect x="478" y="1836" width="230" height="64" rx="8" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="493" y="1862" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#222222">새 화면 후보: 거절 시 근처 반려견</text>
+<text x="580" y="1882" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#222222">추천</text>
+</g>
+</g>
+</svg>

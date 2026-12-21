@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844">
+<g id="S-014" transform="translate(0 0)">
+<rect x="0" y="0" width="390" height="844" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
+<g id="상단바">
+<text x="16" y="78" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#8A8A8A">← 뒤로</text>
+<text x="163" y="78" font-family="Noto Sans KR, sans-serif" font-size="16" font-weight="700" fill="#222222">요청 결과</text>
+<polyline points="0,100 390,100" fill="none" stroke="#BDBDBD" stroke-width="1.5"/>
+</g>
+<g id="제목 수락됐어요">
+<text x="20" y="140" font-family="Noto Sans KR, sans-serif" font-size="20" font-weight="700" fill="#222222">수락됐어요</text>
+</g>
+<g id="카드 반려견과 산책 시간">
+<rect x="20" y="167" width="350" height="84" rx="8" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
+<rect x="32" y="179" width="60" height="60" fill="#EFEFEF" stroke="#BDBDBD" stroke-width="1"/>
+<polyline points="32,179 92,239" fill="none" stroke="#BDBDBD" stroke-width="1.5"/>
+<polyline points="92,179 32,239" fill="none" stroke="#BDBDBD" stroke-width="1.5"/>
+<text x="104" y="199" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="700" fill="#222222">반려견과 산책 시간</text>
+<rect x="104" y="213" width="140" height="8" rx="4" fill="#EFEFEF"/>
+<rect x="104" y="227" width="88" height="8" rx="4" fill="#EFEFEF"/>
+</g>
+<g id="버튼 내 산책 보기">
+<rect x="20" y="267" width="350" height="52" rx="8" fill="#222222"/>
+<text x="156" y="298" font-family="Noto Sans KR, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">내 산책 보기</text>
+<text x="314" y="298" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="400" fill="#D0D0D0">→ S-020</text>
+</g>
+<g id="안내 거절일 때 보여 줄 것은 아직 정하지 않았어요">
+<rect x="20" y="335" width="350" height="39" rx="6" fill="none" stroke="#8A8A8A" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="32" y="359" font-family="Noto Sans KR, sans-serif" font-size="13" font-weight="400" fill="#222222">거절일 때 보여 줄 것은 아직 정하지 않았어요</text>
+</g>
+<g id="탭바">
+<rect x="0" y="772" width="390" height="72" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
+<rect x="39" y="784" width="20" height="20" rx="4" fill="#EFEFEF" stroke="#8A8A8A" stroke-width="1"/>
+<text x="27" y="822" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="400" fill="#222222">산책 찾기</text>
+<text x="31" y="836" font-family="Noto Sans KR, sans-serif" font-size="9" font-weight="400" fill="#8A8A8A">→ S-010</text>
+<rect x="136" y="784" width="20" height="20" rx="4" fill="#222222" stroke="#8A8A8A" stroke-width="1"/>
+<text x="131" y="822" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="700" fill="#222222">요청함</text>
+<text x="128" y="836" font-family="Noto Sans KR, sans-serif" font-size="9" font-weight="400" fill="#8A8A8A">→ S-013</text>
+<rect x="234" y="784" width="20" height="20" rx="4" fill="#EFEFEF" stroke="#8A8A8A" stroke-width="1"/>
+<text x="227" y="822" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="400" fill="#222222">내 산책</text>
+<text x="226" y="836" font-family="Noto Sans KR, sans-serif" font-size="9" font-weight="400" fill="#8A8A8A">→ S-020</text>
+<rect x="331" y="784" width="20" height="20" rx="4" fill="#EFEFEF" stroke="#8A8A8A" stroke-width="1"/>
+<text x="324" y="822" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="400" fill="#222222">내 정보</text>
+<text x="323" y="836" font-family="Noto Sans KR, sans-serif" font-size="9" font-weight="400" fill="#8A8A8A">→ S-030</text>
+</g>
+</g>
+</svg>

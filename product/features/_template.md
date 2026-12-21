@@ -3,6 +3,7 @@ id: F-000
 name:
 status: 작성 중     # 작성 중 | 확정 | 출시 | 보류
 release: 첫 출시    # 첫 출시 | 다음 | 검토 | 보류
+core: false        # 핵심 기능이면 true. 이것이 빠지면 문제가 안 풀리는 기능만 (첫 출시 안에서)
 screens: []        # IA 화면 ID
 policies: []       # PL-00
 ---

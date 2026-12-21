@@ -21,6 +21,7 @@ description: 열린 질문으로 기획을 다듬는 루프. 역할에 맞는 �
 1. 고른 보기의 **수정안을 적용**한다 (직접 답이면 그 답으로 해당 칸을 쓰고, 문장 다듬기는 하되 뜻은 바꾸지 않는다)
 2. **영향 찾기**: `node .agents/skills/refine/scripts/impact.mjs <바뀐 ID> .` → 나온 곳을 하나씩 열어 본다 (지식 5절)
    - 같이 고쳐야 하는 곳은 고친다 (수용 기준, 유저플로우, 화면 상태, 정책, API 계약, 측정 계획)
+   - 플로우의 버튼 이름·도착 화면이 바뀌면 `design/wireframes/`도 같이 고친다. 피그마에 이미 그린 화면이면 PR 설명에 "피그마에서 고칠 화면"으로 적는다
    - 판단이 필요한 곳은 고치지 않고 새 질문을 만든다 (받는 역할을 맞게)
    - 이미 '확정'인 곳을 바꿔야 하면 고치지 않고 `충돌형` 질문
 3. **결정 기록**: `product/decisions.md`에 한 줄. 근거는 `[Q-000 답]`. 미정이던 결정이면 상태를 바꾼다
@@ -28,7 +29,7 @@ description: 열린 질문으로 기획을 다듬는 루프. 역할에 맞는 �
 5. 각 파일의 변경 기록에 `Q-000 답` 한 줄
 
 ## 4. 검사와 올리기
-1. `node scripts/check-product.mjs` (IA가 있으면 `node .agents/skills/ia/scripts/check-ia.mjs .`도) → 오류를 모두 고친다
+1. `node scripts/check-product.mjs` (IA가 있으면 `node .agents/skills/ia/scripts/check-ia.mjs .`도, 와이어프레임이 있으면 `node .agents/skills/wireframe/scripts/check-wireframe.mjs .`도) → 오류를 모두 고친다. `exports/`가 있으면 `prd`·`wireframe` 스킬의 생성 스크립트를 다시 돌린다
 2. PR 하나: 제목 `refine: Q-001, Q-004 답 반영`, 설명에 질문별로 고른 답, 바뀐 파일, 새 질문
 3. 남은 질문 수를 역할별로 알려 준다. 멈춤 조건(지식 6절)에 닿았으면 "이 단계는 확정할 수 있어요"라고 알린다
 
