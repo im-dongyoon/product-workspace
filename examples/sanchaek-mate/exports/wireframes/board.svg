@@ -7,20 +7,20 @@
 </g>
 <g id="S-001" transform="translate(40 132)">
 <rect x="0" y="0" width="390" height="844" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
-<g id="사진 산책하는 모습">
+<g id="S-001 사진 산책하는 모습">
 <rect x="20" y="64" width="350" height="170" fill="#EFEFEF" stroke="#BDBDBD" stroke-width="1"/>
 <polyline points="20,64 370,234" fill="none" stroke="#BDBDBD" stroke-width="1.5"/>
 <polyline points="370,64 20,234" fill="none" stroke="#BDBDBD" stroke-width="1.5"/>
 <rect x="136" y="137" width="118" height="24" fill="#FFFFFF"/>
 <text x="144" y="153" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="400" fill="#222222">사진: 산책하는 모습</text>
 </g>
-<g id="제목 동네 반려견 산책 매칭">
+<g id="S-001 제목 동네 반려견 산책 매칭">
 <text x="20" y="270" font-family="Noto Sans KR, sans-serif" font-size="20" font-weight="700" fill="#222222">동네 반려견 산책 매칭</text>
 </g>
-<g id="글 보호자와 산책하고 싶은 이웃을 이어 줘요">
+<g id="S-001 글 보호자와 산책하고 싶은 이웃을 이어 줘요">
 <text x="20" y="311" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#222222">보호자와 산책하고 싶은 이웃을 이어 줘요</text>
 </g>
-<g id="버튼 시작하기">
+<g id="S-001 버튼 시작하기">
 <rect x="20" y="335" width="350" height="52" rx="8" fill="#222222"/>
 <text x="167" y="366" font-family="Noto Sans KR, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">시작하기</text>
 <text x="314" y="366" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="400" fill="#D0D0D0">→ S-002</text>
@@ -40,26 +40,26 @@
 </g>
 <g id="S-002" transform="translate(726 132)">
 <rect x="0" y="0" width="390" height="844" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
-<g id="상단바">
+<g id="S-002 상단바">
 <text x="16" y="78" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#8A8A8A">← 뒤로</text>
 <text x="180" y="78" font-family="Noto Sans KR, sans-serif" font-size="16" font-weight="700" fill="#222222">가입</text>
 <polyline points="0,100 390,100" fill="none" stroke="#BDBDBD" stroke-width="1.5"/>
 </g>
-<g id="입력 이름">
+<g id="S-002 입력 이름">
 <text x="20" y="132" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="400" fill="#8A8A8A">이름</text>
 <rect x="20" y="140" width="350" height="44" rx="6" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
 </g>
-<g id="입력 휴대폰 번호">
+<g id="S-002 입력 휴대폰 번호">
 <text x="20" y="212" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="400" fill="#8A8A8A">휴대폰 번호</text>
 <rect x="20" y="220" width="350" height="44" rx="6" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
 </g>
-<g id="선택 산책하고 싶어요 / 산책을 맡기고 싶어요">
+<g id="S-002 선택 산책하고 싶어요 / 산책을 맡기고 싶어요">
 <rect x="20" y="280" width="116" height="36" rx="18" fill="#EFEFEF" stroke="#8A8A8A" stroke-width="1"/>
 <text x="34" y="303" font-family="Noto Sans KR, sans-serif" font-size="13" font-weight="700" fill="#222222">산책하고 싶어요</text>
 <rect x="144" y="280" width="144" height="36" rx="18" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="1"/>
 <text x="158" y="303" font-family="Noto Sans KR, sans-serif" font-size="13" font-weight="400" fill="#222222">산책을 맡기고 싶어요</text>
 </g>
-<g id="버튼 가입하기">
+<g id="S-002 버튼 가입하기">
 <rect x="20" y="332" width="350" height="52" rx="8" fill="#222222"/>
 <text x="167" y="363" font-family="Noto Sans KR, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">가입하기</text>
 <text x="268" y="363" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="400" fill="#D0D0D0">→ S-010 / S-003</text>
@@ -90,16 +90,16 @@
 </g>
 <g id="S-010" transform="translate(1412 132)">
 <rect x="0" y="0" width="390" height="844" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
-<g id="상단바">
+<g id="S-010 상단바">
 <text x="156" y="78" font-family="Noto Sans KR, sans-serif" font-size="16" font-weight="700" fill="#222222">근처 반려견</text>
 <rect x="290" y="58" width="84" height="28" rx="14" fill="none" stroke="#8A8A8A" stroke-width="1"/>
 <text x="298" y="76" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="400" fill="#222222">알림 → S-032</text>
 <polyline points="0,100 390,100" fill="none" stroke="#BDBDBD" stroke-width="1.5"/>
 </g>
-<g id="글 마포구">
+<g id="S-010 글 마포구">
 <text x="20" y="134" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#222222">마포구</text>
 </g>
-<g id="카드 반려견 카드">
+<g id="S-010 카드 반려견 카드">
 <rect x="20" y="158" width="350" height="84" rx="8" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
 <rect x="32" y="170" width="60" height="60" fill="#EFEFEF" stroke="#BDBDBD" stroke-width="1"/>
 <polyline points="32,170 92,230" fill="none" stroke="#BDBDBD" stroke-width="1.5"/>
@@ -125,7 +125,7 @@
 <rect x="104" y="410" width="88" height="8" rx="4" fill="#EFEFEF"/>
 <text x="314" y="382" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="400" fill="#8A8A8A">→ S-011</text>
 </g>
-<g id="탭바">
+<g id="S-010 탭바">
 <rect x="0" y="772" width="390" height="72" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
 <rect x="39" y="784" width="20" height="20" rx="4" fill="#222222" stroke="#8A8A8A" stroke-width="1"/>
 <text x="27" y="822" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="700" fill="#222222">산책 찾기</text>
@@ -158,33 +158,33 @@
 </g>
 <g id="S-011" transform="translate(2098 132)">
 <rect x="0" y="0" width="390" height="844" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
-<g id="상단바">
+<g id="S-011 상단바">
 <text x="16" y="78" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#8A8A8A">← 뒤로</text>
 <text x="148" y="78" font-family="Noto Sans KR, sans-serif" font-size="16" font-weight="700" fill="#222222">반려견 프로필</text>
 <polyline points="0,100 390,100" fill="none" stroke="#BDBDBD" stroke-width="1.5"/>
 </g>
-<g id="사진 반려견 사진">
+<g id="S-011 사진 반려견 사진">
 <rect x="20" y="120" width="350" height="170" fill="#EFEFEF" stroke="#BDBDBD" stroke-width="1"/>
 <polyline points="20,120 370,290" fill="none" stroke="#BDBDBD" stroke-width="1.5"/>
 <polyline points="370,120 20,290" fill="none" stroke="#BDBDBD" stroke-width="1.5"/>
 <rect x="142" y="193" width="107" height="24" fill="#FFFFFF"/>
 <text x="149" y="209" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="400" fill="#222222">사진: 반려견 사진</text>
 </g>
-<g id="제목 반려견 이름">
+<g id="S-011 제목 반려견 이름">
 <text x="20" y="326" font-family="Noto Sans KR, sans-serif" font-size="20" font-weight="700" fill="#222222">반려견 이름</text>
 </g>
-<g id="글 산책할 때 알아 둘 점">
+<g id="S-011 글 산책할 때 알아 둘 점">
 <text x="20" y="367" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#222222">산책할 때 알아 둘 점</text>
 </g>
-<g id="글 보호자 소개">
+<g id="S-011 글 보호자 소개">
 <text x="20" y="405" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#222222">보호자 소개</text>
 </g>
-<g id="버튼 산책 요청">
+<g id="S-011 버튼 산책 요청">
 <rect x="20" y="429" width="350" height="52" rx="8" fill="#222222"/>
 <text x="165" y="460" font-family="Noto Sans KR, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">산책 요청</text>
 <text x="314" y="460" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="400" fill="#D0D0D0">→ S-012</text>
 </g>
-<g id="탭바">
+<g id="S-011 탭바">
 <rect x="0" y="772" width="390" height="72" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
 <rect x="39" y="784" width="20" height="20" rx="4" fill="#222222" stroke="#8A8A8A" stroke-width="1"/>
 <text x="27" y="822" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="700" fill="#222222">산책 찾기</text>
@@ -216,22 +216,22 @@
 <rect x="0" y="0" width="390" height="844" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
 <rect x="0" y="0" width="390" height="844" fill="#D9D9D9"/>
 <text x="144" y="213" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="400" fill="#8A8A8A">(뒤에 S-011 화면)</text>
-<g id="시트">
+<g id="S-012 시트">
 <rect x="0" y="425" width="390" height="419" rx="12" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
-<g id="상단바">
+<g id="S-012 상단바">
 <text x="16" y="459" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#8A8A8A">✕ 닫기</text>
 <text x="139" y="459" font-family="Noto Sans KR, sans-serif" font-size="16" font-weight="700" fill="#222222">산책 요청 보내기</text>
 <polyline points="0,481 390,481" fill="none" stroke="#BDBDBD" stroke-width="1.5"/>
 </g>
-<g id="입력 날짜">
+<g id="S-012 입력 날짜">
 <text x="20" y="513" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="400" fill="#8A8A8A">날짜</text>
 <rect x="20" y="521" width="350" height="44" rx="6" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
 </g>
-<g id="입력 시작 시간">
+<g id="S-012 입력 시작 시간">
 <text x="20" y="593" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="400" fill="#8A8A8A">시작 시간</text>
 <rect x="20" y="601" width="350" height="44" rx="6" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
 </g>
-<g id="선택 30분 / 1시간 / 1시간 30분 / 2시간">
+<g id="S-012 선택 30분 / 1시간 / 1시간 30분 / 2시간">
 <rect x="20" y="661" width="57" height="36" rx="18" fill="#EFEFEF" stroke="#8A8A8A" stroke-width="1"/>
 <text x="34" y="684" font-family="Noto Sans KR, sans-serif" font-size="13" font-weight="700" fill="#222222">30분</text>
 <rect x="85" y="661" width="61" height="36" rx="18" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="1"/>
@@ -241,11 +241,11 @@
 <rect x="255" y="661" width="61" height="36" rx="18" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="1"/>
 <text x="269" y="684" font-family="Noto Sans KR, sans-serif" font-size="13" font-weight="400" fill="#222222">2시간</text>
 </g>
-<g id="안내 하루 안에 답이 없으면 자동으로 취소돼요">
+<g id="S-012 안내 하루 안에 답이 없으면 자동으로 취소돼요">
 <rect x="20" y="713" width="350" height="39" rx="6" fill="none" stroke="#8A8A8A" stroke-width="1" stroke-dasharray="4 4"/>
 <text x="32" y="737" font-family="Noto Sans KR, sans-serif" font-size="13" font-weight="400" fill="#222222">하루 안에 답이 없으면 자동으로 취소돼요</text>
 </g>
-<g id="버튼 요청 보내기">
+<g id="S-012 버튼 요청 보내기">
 <rect x="20" y="768" width="350" height="52" rx="8" fill="#222222"/>
 <text x="158" y="799" font-family="Noto Sans KR, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">요청 보내기</text>
 <text x="314" y="799" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="400" fill="#D0D0D0">→ S-013</text>
@@ -275,19 +275,19 @@
 </g>
 <g id="S-013" transform="translate(3470 132)">
 <rect x="0" y="0" width="390" height="844" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
-<g id="상단바">
+<g id="S-013 상단바">
 <text x="173" y="78" font-family="Noto Sans KR, sans-serif" font-size="16" font-weight="700" fill="#222222">요청함</text>
 <rect x="290" y="58" width="84" height="28" rx="14" fill="none" stroke="#8A8A8A" stroke-width="1"/>
 <text x="298" y="76" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="400" fill="#222222">알림 → S-032</text>
 <polyline points="0,100 390,100" fill="none" stroke="#BDBDBD" stroke-width="1.5"/>
 </g>
-<g id="선택 받은 요청 / 보낸 요청">
+<g id="S-013 선택 받은 요청 / 보낸 요청">
 <rect x="20" y="120" width="80" height="36" rx="18" fill="#EFEFEF" stroke="#8A8A8A" stroke-width="1"/>
 <text x="34" y="143" font-family="Noto Sans KR, sans-serif" font-size="13" font-weight="700" fill="#222222">받은 요청</text>
 <rect x="108" y="120" width="80" height="36" rx="18" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="1"/>
 <text x="122" y="143" font-family="Noto Sans KR, sans-serif" font-size="13" font-weight="400" fill="#222222">보낸 요청</text>
 </g>
-<g id="목록 받은 요청">
+<g id="S-013 목록 받은 요청">
 <text x="24" y="203" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#222222">받은 요청</text>
 <text x="314" y="203" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="400" fill="#8A8A8A">→ S-015</text>
 <polyline points="20,223 370,223" fill="none" stroke="#BDBDBD" stroke-width="1.5"/>
@@ -295,7 +295,7 @@
 <text x="314" y="255" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="400" fill="#8A8A8A">→ S-015</text>
 <polyline points="20,275 370,275" fill="none" stroke="#BDBDBD" stroke-width="1.5"/>
 </g>
-<g id="목록 보낸 요청">
+<g id="S-013 목록 보낸 요청">
 <text x="24" y="323" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#222222">보낸 요청</text>
 <text x="314" y="323" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="400" fill="#8A8A8A">→ S-014</text>
 <polyline points="20,343 370,343" fill="none" stroke="#BDBDBD" stroke-width="1.5"/>
@@ -303,7 +303,7 @@
 <text x="314" y="375" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="400" fill="#8A8A8A">→ S-014</text>
 <polyline points="20,395 370,395" fill="none" stroke="#BDBDBD" stroke-width="1.5"/>
 </g>
-<g id="탭바">
+<g id="S-013 탭바">
 <rect x="0" y="772" width="390" height="72" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
 <rect x="39" y="784" width="20" height="20" rx="4" fill="#EFEFEF" stroke="#8A8A8A" stroke-width="1"/>
 <text x="27" y="822" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="400" fill="#222222">산책 찾기</text>
@@ -336,12 +336,12 @@
 </g>
 <g id="S-015" transform="translate(4156 132)">
 <rect x="0" y="0" width="390" height="844" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
-<g id="상단바">
+<g id="S-015 상단바">
 <text x="16" y="78" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#8A8A8A">← 뒤로</text>
 <text x="163" y="78" font-family="Noto Sans KR, sans-serif" font-size="16" font-weight="700" fill="#222222">받은 요청</text>
 <polyline points="0,100 390,100" fill="none" stroke="#BDBDBD" stroke-width="1.5"/>
 </g>
-<g id="카드 산책자 프로필">
+<g id="S-015 카드 산책자 프로필">
 <rect x="20" y="120" width="350" height="84" rx="8" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
 <rect x="32" y="132" width="60" height="60" fill="#EFEFEF" stroke="#BDBDBD" stroke-width="1"/>
 <polyline points="32,132 92,192" fill="none" stroke="#BDBDBD" stroke-width="1.5"/>
@@ -350,24 +350,24 @@
 <rect x="104" y="166" width="140" height="8" rx="4" fill="#EFEFEF"/>
 <rect x="104" y="180" width="88" height="8" rx="4" fill="#EFEFEF"/>
 </g>
-<g id="글 날짜와 산책 시간">
+<g id="S-015 글 날짜와 산책 시간">
 <text x="20" y="234" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#222222">날짜와 산책 시간</text>
 </g>
-<g id="안내 하루 안에 답하지 않으면 자동으로 취소돼요">
+<g id="S-015 안내 하루 안에 답하지 않으면 자동으로 취소돼요">
 <rect x="20" y="258" width="350" height="39" rx="6" fill="none" stroke="#8A8A8A" stroke-width="1" stroke-dasharray="4 4"/>
 <text x="32" y="282" font-family="Noto Sans KR, sans-serif" font-size="13" font-weight="400" fill="#222222">하루 안에 답하지 않으면 자동으로 취소돼요</text>
 </g>
-<g id="버튼 수락">
+<g id="S-015 버튼 수락">
 <rect x="20" y="313" width="350" height="52" rx="8" fill="#222222"/>
 <text x="181" y="344" font-family="Noto Sans KR, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">수락</text>
 <text x="314" y="344" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="400" fill="#D0D0D0">→ S-013</text>
 </g>
-<g id="보조 버튼 거절">
+<g id="S-015 보조 버튼 거절">
 <rect x="20" y="381" width="350" height="52" rx="8" fill="#FFFFFF" stroke="#222222" stroke-width="1"/>
 <text x="181" y="412" font-family="Noto Sans KR, sans-serif" font-size="15" font-weight="700" fill="#222222">거절</text>
 <text x="314" y="412" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="400" fill="#8A8A8A">→ S-013</text>
 </g>
-<g id="탭바">
+<g id="S-015 탭바">
 <rect x="0" y="772" width="390" height="72" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
 <rect x="39" y="784" width="20" height="20" rx="4" fill="#EFEFEF" stroke="#8A8A8A" stroke-width="1"/>
 <text x="27" y="822" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="400" fill="#222222">산책 찾기</text>
@@ -404,15 +404,15 @@
 </g>
 <g id="S-014" transform="translate(4842 132)">
 <rect x="0" y="0" width="390" height="844" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
-<g id="상단바">
+<g id="S-014 상단바">
 <text x="16" y="78" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#8A8A8A">← 뒤로</text>
 <text x="163" y="78" font-family="Noto Sans KR, sans-serif" font-size="16" font-weight="700" fill="#222222">요청 결과</text>
 <polyline points="0,100 390,100" fill="none" stroke="#BDBDBD" stroke-width="1.5"/>
 </g>
-<g id="제목 수락됐어요">
+<g id="S-014 제목 수락됐어요">
 <text x="20" y="140" font-family="Noto Sans KR, sans-serif" font-size="20" font-weight="700" fill="#222222">수락됐어요</text>
 </g>
-<g id="카드 반려견과 산책 시간">
+<g id="S-014 카드 반려견과 산책 시간">
 <rect x="20" y="167" width="350" height="84" rx="8" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
 <rect x="32" y="179" width="60" height="60" fill="#EFEFEF" stroke="#BDBDBD" stroke-width="1"/>
 <polyline points="32,179 92,239" fill="none" stroke="#BDBDBD" stroke-width="1.5"/>
@@ -421,16 +421,16 @@
 <rect x="104" y="213" width="140" height="8" rx="4" fill="#EFEFEF"/>
 <rect x="104" y="227" width="88" height="8" rx="4" fill="#EFEFEF"/>
 </g>
-<g id="버튼 내 산책 보기">
+<g id="S-014 버튼 내 산책 보기">
 <rect x="20" y="267" width="350" height="52" rx="8" fill="#222222"/>
 <text x="156" y="298" font-family="Noto Sans KR, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">내 산책 보기</text>
 <text x="314" y="298" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="400" fill="#D0D0D0">→ S-020</text>
 </g>
-<g id="안내 거절일 때 보여 줄 것은 아직 정하지 않았어요">
+<g id="S-014 안내 거절일 때 보여 줄 것은 아직 정하지 않았어요">
 <rect x="20" y="335" width="350" height="39" rx="6" fill="none" stroke="#8A8A8A" stroke-width="1" stroke-dasharray="4 4"/>
 <text x="32" y="359" font-family="Noto Sans KR, sans-serif" font-size="13" font-weight="400" fill="#222222">거절일 때 보여 줄 것은 아직 정하지 않았어요</text>
 </g>
-<g id="탭바">
+<g id="S-014 탭바">
 <rect x="0" y="772" width="390" height="72" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
 <rect x="39" y="784" width="20" height="20" rx="4" fill="#EFEFEF" stroke="#8A8A8A" stroke-width="1"/>
 <text x="27" y="822" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="400" fill="#222222">산책 찾기</text>
@@ -465,27 +465,27 @@
 </g>
 <g id="S-003" transform="translate(40 1168)">
 <rect x="0" y="0" width="390" height="844" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
-<g id="상단바">
+<g id="S-003 상단바">
 <text x="16" y="78" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#8A8A8A">← 뒤로</text>
 <text x="124" y="78" font-family="Noto Sans KR, sans-serif" font-size="16" font-weight="700" fill="#222222">반려견 프로필 만들기</text>
 <polyline points="0,100 390,100" fill="none" stroke="#BDBDBD" stroke-width="1.5"/>
 </g>
-<g id="사진 반려견 사진 넣기">
+<g id="S-003 사진 반려견 사진 넣기">
 <rect x="20" y="120" width="350" height="170" fill="#EFEFEF" stroke="#BDBDBD" stroke-width="1"/>
 <polyline points="20,120 370,290" fill="none" stroke="#BDBDBD" stroke-width="1.5"/>
 <polyline points="370,120 20,290" fill="none" stroke="#BDBDBD" stroke-width="1.5"/>
 <rect x="129" y="193" width="133" height="24" fill="#FFFFFF"/>
 <text x="137" y="209" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="400" fill="#222222">사진: 반려견 사진 넣기</text>
 </g>
-<g id="입력 이름">
+<g id="S-003 입력 이름">
 <text x="20" y="318" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="400" fill="#8A8A8A">이름</text>
 <rect x="20" y="326" width="350" height="44" rx="6" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
 </g>
-<g id="입력 산책할 때 알아 둘 점">
+<g id="S-003 입력 산책할 때 알아 둘 점">
 <text x="20" y="398" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="400" fill="#8A8A8A">산책할 때 알아 둘 점</text>
 <rect x="20" y="406" width="350" height="44" rx="6" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
 </g>
-<g id="버튼 저장">
+<g id="S-003 버튼 저장">
 <rect x="20" y="466" width="350" height="52" rx="8" fill="#222222"/>
 <text x="181" y="497" font-family="Noto Sans KR, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">저장</text>
 <text x="314" y="497" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="400" fill="#D0D0D0">→ S-010</text>
@@ -511,16 +511,16 @@
 </g>
 <g id="S-020" transform="translate(726 1168)">
 <rect x="0" y="0" width="390" height="844" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
-<g id="상단바">
+<g id="S-020 상단바">
 <text x="171" y="78" font-family="Noto Sans KR, sans-serif" font-size="16" font-weight="700" fill="#222222">내 산책</text>
 <rect x="290" y="58" width="84" height="28" rx="14" fill="none" stroke="#8A8A8A" stroke-width="1"/>
 <text x="298" y="76" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="400" fill="#222222">알림 → S-032</text>
 <polyline points="0,100 390,100" fill="none" stroke="#BDBDBD" stroke-width="1.5"/>
 </g>
-<g id="제목 예정된 산책">
+<g id="S-020 제목 예정된 산책">
 <text x="20" y="140" font-family="Noto Sans KR, sans-serif" font-size="20" font-weight="700" fill="#222222">예정된 산책</text>
 </g>
-<g id="카드 예정 산책">
+<g id="S-020 카드 예정 산책">
 <rect x="20" y="167" width="350" height="84" rx="8" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
 <rect x="32" y="179" width="60" height="60" fill="#EFEFEF" stroke="#BDBDBD" stroke-width="1"/>
 <polyline points="32,179 92,239" fill="none" stroke="#BDBDBD" stroke-width="1.5"/>
@@ -529,15 +529,15 @@
 <rect x="104" y="213" width="140" height="8" rx="4" fill="#EFEFEF"/>
 <rect x="104" y="227" width="88" height="8" rx="4" fill="#EFEFEF"/>
 </g>
-<g id="버튼 산책 시작">
+<g id="S-020 버튼 산책 시작">
 <rect x="20" y="267" width="350" height="52" rx="8" fill="#222222"/>
 <text x="165" y="298" font-family="Noto Sans KR, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">산책 시작</text>
 <text x="314" y="298" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="400" fill="#D0D0D0">→ S-021</text>
 </g>
-<g id="제목 지난 산책">
+<g id="S-020 제목 지난 산책">
 <text x="20" y="355" font-family="Noto Sans KR, sans-serif" font-size="20" font-weight="700" fill="#222222">지난 산책</text>
 </g>
-<g id="목록 지난 산책 기록">
+<g id="S-020 목록 지난 산책 기록">
 <text x="24" y="413" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#222222">지난 산책 기록</text>
 <text x="314" y="413" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="400" fill="#8A8A8A">→ S-022</text>
 <polyline points="20,433 370,433" fill="none" stroke="#BDBDBD" stroke-width="1.5"/>
@@ -545,7 +545,7 @@
 <text x="314" y="465" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="400" fill="#8A8A8A">→ S-022</text>
 <polyline points="20,485 370,485" fill="none" stroke="#BDBDBD" stroke-width="1.5"/>
 </g>
-<g id="탭바">
+<g id="S-020 탭바">
 <rect x="0" y="772" width="390" height="72" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
 <rect x="39" y="784" width="20" height="20" rx="4" fill="#EFEFEF" stroke="#8A8A8A" stroke-width="1"/>
 <text x="27" y="822" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="400" fill="#222222">산책 찾기</text>
@@ -575,28 +575,28 @@
 </g>
 <g id="S-021" transform="translate(1412 1168)">
 <rect x="0" y="0" width="390" height="844" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
-<g id="상단바">
+<g id="S-021 상단바">
 <text x="16" y="78" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#8A8A8A">← 뒤로</text>
 <text x="171" y="78" font-family="Noto Sans KR, sans-serif" font-size="16" font-weight="700" fill="#222222">산책 중</text>
 <polyline points="0,100 390,100" fill="none" stroke="#BDBDBD" stroke-width="1.5"/>
 </g>
-<g id="지도 지금까지의 경로">
+<g id="S-021 지도 지금까지의 경로">
 <rect x="20" y="120" width="350" height="220" fill="#EFEFEF" stroke="#BDBDBD" stroke-width="1"/>
 <polyline points="20,120 370,340" fill="none" stroke="#BDBDBD" stroke-width="1.5"/>
 <polyline points="370,120 20,340" fill="none" stroke="#BDBDBD" stroke-width="1.5"/>
 <rect x="131" y="218" width="129" height="24" fill="#FFFFFF"/>
 <text x="138" y="234" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="400" fill="#222222">지도: 지금까지의 경로</text>
 </g>
-<g id="보조 버튼 사진 남기기">
+<g id="S-021 보조 버튼 사진 남기기">
 <rect x="20" y="356" width="350" height="52" rx="8" fill="#FFFFFF" stroke="#222222" stroke-width="1"/>
 <text x="158" y="387" font-family="Noto Sans KR, sans-serif" font-size="15" font-weight="700" fill="#222222">사진 남기기</text>
 </g>
-<g id="버튼 산책 끝내기">
+<g id="S-021 버튼 산책 끝내기">
 <rect x="20" y="424" width="350" height="52" rx="8" fill="#222222"/>
 <text x="158" y="455" font-family="Noto Sans KR, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">산책 끝내기</text>
 <text x="314" y="455" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="400" fill="#D0D0D0">→ S-022</text>
 </g>
-<g id="탭바">
+<g id="S-021 탭바">
 <rect x="0" y="772" width="390" height="72" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
 <rect x="39" y="784" width="20" height="20" rx="4" fill="#EFEFEF" stroke="#8A8A8A" stroke-width="1"/>
 <text x="27" y="822" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="400" fill="#222222">산책 찾기</text>
@@ -627,29 +627,29 @@
 </g>
 <g id="S-022" transform="translate(2098 1168)">
 <rect x="0" y="0" width="390" height="844" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
-<g id="상단바">
+<g id="S-022 상단바">
 <text x="16" y="78" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#8A8A8A">← 뒤로</text>
 <text x="163" y="78" font-family="Noto Sans KR, sans-serif" font-size="16" font-weight="700" fill="#222222">산책 기록</text>
 <polyline points="0,100 390,100" fill="none" stroke="#BDBDBD" stroke-width="1.5"/>
 </g>
-<g id="지도 산책 경로">
+<g id="S-022 지도 산책 경로">
 <rect x="20" y="120" width="350" height="220" fill="#EFEFEF" stroke="#BDBDBD" stroke-width="1"/>
 <polyline points="20,120 370,340" fill="none" stroke="#BDBDBD" stroke-width="1.5"/>
 <polyline points="370,120 20,340" fill="none" stroke="#BDBDBD" stroke-width="1.5"/>
 <rect x="147" y="218" width="96" height="24" fill="#FFFFFF"/>
 <text x="155" y="234" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="400" fill="#222222">지도: 산책 경로</text>
 </g>
-<g id="사진 산책 사진">
+<g id="S-022 사진 산책 사진">
 <rect x="20" y="356" width="350" height="170" fill="#EFEFEF" stroke="#BDBDBD" stroke-width="1"/>
 <polyline points="20,356 370,526" fill="none" stroke="#BDBDBD" stroke-width="1.5"/>
 <polyline points="370,356 20,526" fill="none" stroke="#BDBDBD" stroke-width="1.5"/>
 <rect x="147" y="429" width="96" height="24" fill="#FFFFFF"/>
 <text x="155" y="445" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="400" fill="#222222">사진: 산책 사진</text>
 </g>
-<g id="글 날짜와 산책 시간">
+<g id="S-022 글 날짜와 산책 시간">
 <text x="20" y="556" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#222222">날짜와 산책 시간</text>
 </g>
-<g id="탭바">
+<g id="S-022 탭바">
 <rect x="0" y="772" width="390" height="72" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
 <rect x="39" y="784" width="20" height="20" rx="4" fill="#EFEFEF" stroke="#8A8A8A" stroke-width="1"/>
 <text x="27" y="822" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="400" fill="#222222">산책 찾기</text>
@@ -676,13 +676,13 @@
 </g>
 <g id="S-030" transform="translate(2784 1168)">
 <rect x="0" y="0" width="390" height="844" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
-<g id="상단바">
+<g id="S-030 상단바">
 <text x="171" y="78" font-family="Noto Sans KR, sans-serif" font-size="16" font-weight="700" fill="#222222">내 정보</text>
 <rect x="290" y="58" width="84" height="28" rx="14" fill="none" stroke="#8A8A8A" stroke-width="1"/>
 <text x="298" y="76" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="400" fill="#222222">알림 → S-032</text>
 <polyline points="0,100 390,100" fill="none" stroke="#BDBDBD" stroke-width="1.5"/>
 </g>
-<g id="카드 내 프로필">
+<g id="S-030 카드 내 프로필">
 <rect x="20" y="120" width="350" height="84" rx="8" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
 <rect x="32" y="132" width="60" height="60" fill="#EFEFEF" stroke="#BDBDBD" stroke-width="1"/>
 <polyline points="32,132 92,192" fill="none" stroke="#BDBDBD" stroke-width="1.5"/>
@@ -691,16 +691,16 @@
 <rect x="104" y="166" width="140" height="8" rx="4" fill="#EFEFEF"/>
 <rect x="104" y="180" width="88" height="8" rx="4" fill="#EFEFEF"/>
 </g>
-<g id="목록 내 반려견">
+<g id="S-030 목록 내 반려견">
 <text x="24" y="251" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#222222">내 반려견</text>
 <polyline points="20,271 370,271" fill="none" stroke="#BDBDBD" stroke-width="1.5"/>
 </g>
-<g id="목록 알림 설정">
+<g id="S-030 목록 알림 설정">
 <text x="24" y="319" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#222222">알림 설정</text>
 <text x="314" y="319" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="400" fill="#8A8A8A">→ S-031</text>
 <polyline points="20,339 370,339" fill="none" stroke="#BDBDBD" stroke-width="1.5"/>
 </g>
-<g id="탭바">
+<g id="S-030 탭바">
 <rect x="0" y="772" width="390" height="72" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
 <rect x="39" y="784" width="20" height="20" rx="4" fill="#EFEFEF" stroke="#8A8A8A" stroke-width="1"/>
 <text x="27" y="822" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="400" fill="#222222">산책 찾기</text>
@@ -727,20 +727,20 @@
 </g>
 <g id="S-031" transform="translate(3470 1168)">
 <rect x="0" y="0" width="390" height="844" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
-<g id="상단바">
+<g id="S-031 상단바">
 <text x="16" y="78" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#8A8A8A">← 뒤로</text>
 <text x="163" y="78" font-family="Noto Sans KR, sans-serif" font-size="16" font-weight="700" fill="#222222">알림 설정</text>
 <polyline points="0,100 390,100" fill="none" stroke="#BDBDBD" stroke-width="1.5"/>
 </g>
-<g id="목록 요청이 왔을 때">
+<g id="S-031 목록 요청이 왔을 때">
 <text x="24" y="151" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#222222">요청이 왔을 때</text>
 <polyline points="20,171 370,171" fill="none" stroke="#BDBDBD" stroke-width="1.5"/>
 </g>
-<g id="목록 요청 결과가 나왔을 때">
+<g id="S-031 목록 요청 결과가 나왔을 때">
 <text x="24" y="219" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#222222">요청 결과가 나왔을 때</text>
 <polyline points="20,239 370,239" fill="none" stroke="#BDBDBD" stroke-width="1.5"/>
 </g>
-<g id="탭바">
+<g id="S-031 탭바">
 <rect x="0" y="772" width="390" height="72" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
 <rect x="39" y="784" width="20" height="20" rx="4" fill="#EFEFEF" stroke="#8A8A8A" stroke-width="1"/>
 <text x="27" y="822" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="400" fill="#222222">산책 찾기</text>
@@ -767,17 +767,17 @@
 </g>
 <g id="S-032" transform="translate(4156 1168)">
 <rect x="0" y="0" width="390" height="844" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
-<g id="상단바">
+<g id="S-032 상단바">
 <text x="16" y="78" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#8A8A8A">← 뒤로</text>
 <text x="180" y="78" font-family="Noto Sans KR, sans-serif" font-size="16" font-weight="700" fill="#222222">알림</text>
 <polyline points="0,100 390,100" fill="none" stroke="#BDBDBD" stroke-width="1.5"/>
 </g>
-<g id="목록 요청 알림">
+<g id="S-032 목록 요청 알림">
 <text x="24" y="151" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#222222">요청 알림</text>
 <text x="314" y="151" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="400" fill="#8A8A8A">→ S-015</text>
 <polyline points="20,171 370,171" fill="none" stroke="#BDBDBD" stroke-width="1.5"/>
 </g>
-<g id="목록 결과 알림">
+<g id="S-032 목록 결과 알림">
 <text x="24" y="219" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#222222">결과 알림</text>
 <text x="314" y="219" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="400" fill="#8A8A8A">→ S-014</text>
 <polyline points="20,239 370,239" fill="none" stroke="#BDBDBD" stroke-width="1.5"/>
@@ -800,13 +800,13 @@
 </g>
 <g id="S-090" transform="translate(4842 1168)">
 <rect x="0" y="0" width="390" height="844" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
-<g id="제목 문제가 생겼어요">
+<g id="S-090 제목 문제가 생겼어요">
 <text x="20" y="84" font-family="Noto Sans KR, sans-serif" font-size="20" font-weight="700" fill="#222222">문제가 생겼어요</text>
 </g>
-<g id="글 잠시 뒤 다시 시도해 주세요">
+<g id="S-090 글 잠시 뒤 다시 시도해 주세요">
 <text x="20" y="125" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#222222">잠시 뒤 다시 시도해 주세요</text>
 </g>
-<g id="버튼 다시 시도">
+<g id="S-090 버튼 다시 시도">
 <rect x="20" y="149" width="350" height="52" rx="8" fill="#222222"/>
 <text x="165" y="180" font-family="Noto Sans KR, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">다시 시도</text>
 <text x="304" y="180" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="400" fill="#D0D0D0">→ 이전 화면</text>

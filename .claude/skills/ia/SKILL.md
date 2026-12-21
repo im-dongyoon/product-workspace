@@ -9,7 +9,7 @@ description: 화면 구조(IA)를 만들거나 고친다. 최상위 이동 구�
 
 ## 1. 읽기
 1. `product/context.md`와 `project.config`: `platform`(app | web | both), `rules.common_screens`(필수 공통 화면). 화면 범위는 컨텍스트에 따라 다르다 (지식 5절)
-2. `product/context.md`, `product/overview.md`: 대상 사용자, 역할, 첫 출시 범위
+2. `product/context.md`, `product/overview.md`: 대상 사용자, 역할
 3. `product/features/*.md`: `release`가 '첫 출시'인 기능이 대상. 각 기능의 요구사항·9칸에서 사용자가 하는 일(과업)을 뽑는다
 4. `product/flows/*.md`: 화면 순서, `[[새 화면 후보: …]]`
 5. 기존 `design/ia.md`가 있으면 **고치기 모드**. 이미 붙은 화면 ID는 바꾸지 않는다

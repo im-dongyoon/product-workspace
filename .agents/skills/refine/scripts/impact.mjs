@@ -15,7 +15,7 @@ const re = new RegExp(`\\b${id.replace(/[-]/g, '\\-')}\\b`);
 const idRe = /\b(F-\d{3}|Q-\d{3}|D-\d{3}|S-\d{3}|PL-\d{2}|AC-F\d{3}-\d+)\b/g;
 const hits = []; const next = new Map();
 for (const f of files) {
-  const lines = fs.readFileSync(path.join(root, f), 'utf8').replace(/<!--[\s\S]*?-->/g, '').split('\n');
+  const lines = fs.readFileSync(path.join(root, f), 'utf8').replace(/\r\n/g, '\n').replace(/<!--[\s\S]*?-->/g, '').split('\n');
   lines.forEach((l, i) => { if (!re.test(l)) return; hits.push({ f, kind: kind(f), line: i + 1, text: l.trim().slice(0, 140) });
     for (const m of l.matchAll(idRe)) if (m[1] !== id && !m[1].startsWith('M-')) next.set(m[1], (next.get(m[1]) || 0) + 1); });
 }

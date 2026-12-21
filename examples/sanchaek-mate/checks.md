@@ -6,11 +6,11 @@ $ node scripts/check-product.mjs examples/sanchaek-mate
 
 - 대상: `examples/sanchaek-mate` · 확정 때 필수 칸: 동작·결과·예외·표시
 - **오류 0 · 경고 0**
-- 정보: 기능 6 · 수용 기준 6 · 결정 12 · 질문 14 (열림 13: 기획 8, 디자인 5) · 회의 1 · 회의 인용 62 · [추정] 61
+- 정보: 기능 6 · 수용 기준 6 · 결정 12 · 질문 14 (열림 13: 기획 8, 디자인 5) · 회의 1 · 회의 인용 59 · [추정] 61
 
 걸린 규칙이 없어요.
 
-규칙: P-01 ID 형식·중복 / P-02 없는 ID 참조 / P-03 회의 인용이 원문에 있는지 / P-04 결정 / P-05 질문 / P-06 기능 / P-07 제품 요약 / P-08 유저플로우 연결선 / P-09 예외 화면 메모
+규칙: P-01 ID 형식·중복 / P-02 없는 ID 참조 / P-03 회의 인용이 원문에 있는지 / P-04 결정 / P-05 질문 / P-06 기능 / P-07 제품 요약 / P-08 유저플로우 연결선 / P-09 예외 화면 메모 / P-10 주석
 
 $ node .agents/skills/ia/scripts/check-ia.mjs examples/sanchaek-mate
 # IA 검사 결과
@@ -58,7 +58,7 @@ $ node .agents/skills/refine/scripts/next-questions.mjs examples/sanchaek-mate
 $ node .agents/skills/refine/scripts/impact.mjs F-005 examples/sanchaek-mate
 # F-005 영향 찾기
 
-- 직접 가리키는 곳 9줄 (4개 파일)
+- 직접 가리키는 곳 8줄 (3개 파일)
 
 ## 결정
 - `product/decisions.md:17` | D-010 | 기각 | 후기를 첫 출시에 넣는다 | 2026-11-19 | [M-001 33:40 "후기도 있어야 신뢰가 생기지"] → [Q-001 답] | F-005 | |
@@ -66,9 +66,6 @@ $ node .agents/skills/refine/scripts/impact.mjs F-005 examples/sanchaek-mate
 ## 기능
 - `product/features/F-005.md:2` id: F-005
 - `product/features/F-005.md:9` # F-005 후기
-
-## 제품 요약
-- `product/overview.md:37` | F-005 | 후기 | 다음 단계. 처음부터 다 넣으면 너무 많음 [M-001 34:02 "처음부터 다 넣으면 너무 많아"] [Q-001 답] |
 
 ## 질문
 - `product/questions/Q-001.md:5` target: F-005
@@ -78,6 +75,6 @@ $ node .agents/skills/refine/scripts/impact.mjs F-005 examples/sanchaek-mate
 - `product/questions/Q-001.md:26` - 반영: F-005, 제품 요약 첫 출시 표, D-010 기각
 
 ## 다음으로 살펴볼 곳 (같은 줄에 함께 나온 ID)
-D-010 (4) · Q-001 (2)
+D-010 (4) · Q-001 (1)
 
 ```

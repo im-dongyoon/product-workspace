@@ -2,20 +2,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844">
 <g id="S-031" transform="translate(0 0)">
 <rect x="0" y="0" width="390" height="844" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
-<g id="상단바">
+<g id="S-031 상단바">
 <text x="16" y="78" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#8A8A8A">← 뒤로</text>
 <text x="163" y="78" font-family="Noto Sans KR, sans-serif" font-size="16" font-weight="700" fill="#222222">알림 설정</text>
 <polyline points="0,100 390,100" fill="none" stroke="#BDBDBD" stroke-width="1.5"/>
 </g>
-<g id="목록 요청이 왔을 때">
+<g id="S-031 목록 요청이 왔을 때">
 <text x="24" y="151" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#222222">요청이 왔을 때</text>
 <polyline points="20,171 370,171" fill="none" stroke="#BDBDBD" stroke-width="1.5"/>
 </g>
-<g id="목록 요청 결과가 나왔을 때">
+<g id="S-031 목록 요청 결과가 나왔을 때">
 <text x="24" y="219" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="400" fill="#222222">요청 결과가 나왔을 때</text>
 <polyline points="20,239 370,239" fill="none" stroke="#BDBDBD" stroke-width="1.5"/>
 </g>
-<g id="탭바">
+<g id="S-031 탭바">
 <rect x="0" y="772" width="390" height="72" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
 <rect x="39" y="784" width="20" height="20" rx="4" fill="#EFEFEF" stroke="#8A8A8A" stroke-width="1"/>
 <text x="27" y="822" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="400" fill="#222222">산책 찾기</text>

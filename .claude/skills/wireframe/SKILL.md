@@ -48,6 +48,9 @@ node .agents/skills/wireframe/scripts/build-figma.mjs <프로젝트 루트>
 | `wireframes/S-000.svg` | 화면 하나. 크기 = 프레임 크기 |
 | `flows/F-000.svg` | 플로우 차트: 화면 + 버튼 이름이 붙은 연결선 + 예외 메모 |
 | `figma/*.js` | 위와 같은 그림을 피그마 레이어로 만드는 코드 (`use_figma`용) |
+| `figma-files.json` | 스크립트가 만든 파일 목록. 여기 적힌 것만 정리하고 사람이 넣은 파일은 두므로, 함께 커밋한다 |
+
+검사 오류가 있으면 만들지 않고 이유를 보여 준다. 원본이 하나도 없으면 생성물을 지우지 않고 멈춘다 (일부러 없앴으면 `--prune`).
 
 `board.svg`와 `flows/*.svg`를 브라우저로 열어 눈으로 본다. 겹치거나 잘린 글이 있으면 원본의 글을 줄인다.
 

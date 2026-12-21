@@ -4,6 +4,8 @@ import path from 'node:path';
 
 export const stripComments = (t) => t.replace(/<!--[\s\S]*?-->/g, '');
 export const none = (v) => !v || v === '-' || v === '—';
+// 글자나 숫자가 있는 진짜 내용인가. 공백, '-', [추정]만 있는 칸은 빈 칸으로 본다
+export const filled = (v) => /[\p{L}\p{N}]/u.test((v || '').replace(/\[(추정|미확인|사실)\]/g, ''));
 
 export function open(rootArg) {
   const root = path.resolve(rootArg || '.');
@@ -78,7 +80,7 @@ export function parseMermaid(code) {
     let rest = s.slice(m[1].length); const id = m[1];
     for (const [re, shape] of SHAPES) {
       const h = rest.match(re); if (!h) continue;
-      const text = unq(h[1]); const sid = (text.match(/^S-\d{3}\b/) || [])[0];
+      const text = unq(h[1]); const sid = (text.match(/^S-\d{3}(?![\w-])/) || [])[0];
       const cand = (text.match(/^새 화면 후보:\s*(.+)$/) || [])[1];
       nodes.set(id, { id, text, kind: sid || cand ? 'screen' : shape, screen: sid || null, candidate: cand || null });
       rest = rest.slice(h[0].length); break;
@@ -118,4 +120,42 @@ export function readFlows(p) {
   });
 }
 // 라벨 속 누르는 것의 이름: 'OO'
-export const pressName = (label) => (label.match(/['‘’]([^'‘’]+)['‘’]/) || [])[1] || null;
+export const pressName = (label) => { const n = ((label.match(/['‘’]([^'‘’]+)['‘’]/) || [])[1] || '').trim(); return filled(n) ? n : null; };
+
+// ---------- 유저플로우 규칙 (P-08, P-09). 검사와 그리기가 함께 쓴다 ----------
+const VAGUE = /자연스럽|자연히|알아서|저절로|자동으로\s*(이동|넘어)|(으)?로 (이동|넘어감|넘어간다|전환)$|(화면|페이지)(이|가)? (바뀜|전환됨|넘어감)$|^(다음|다음으로|이동|넘어감|넘어간다|진행|계속)$/;
+const ACT = /누르|누름|눌러|고르|고름|골라|선택|켜|켬|끄|끔|밀|넘김|당기|당김|끌|입력/;   // 이름 뒤에 오는 행동
+export function checkFlows(flows) {
+  const found = []; const byFeature = new Map();
+  for (const f of flows) {
+    const add = (rule, level, msg) => found.push({ rule, level, target: f.file, msg: msg.replace(/\|/g, '¦') });
+    if (byFeature.has(f.feature)) add('P-08', 'error', `${f.feature}의 플로우가 이미 ${byFeature.get(f.feature)}에 있어요. 기능 하나에 플로우 파일 하나만 둬요`); else byFeature.set(f.feature, f.file);
+    if (!f.edges.length) add('P-08', 'error', 'Mermaid 플로우에서 연결선을 찾지 못했어요');
+    for (const l of f.unread) add('P-08', 'error', `읽지 못한 줄이 있어요: ${l}`);
+    for (const n of f.nodes.values()) {
+      const has = (k) => f.edges.some(e => e[k] === n.id);
+      if (n.bare) add('P-08', 'error', `노드 ${n.id}에 이름이 없어요`);
+      else if (n.kind === 'box' || n.kind === 'candidate' || (n.kind !== 'screen' && /화면$/.test(n.text)) || (n.kind === 'start' && has('from') && has('to')))
+        add('P-08', 'error', `'${n.text}': 화면인지 알 수 없어요. 화면은 [S-000 이름], IA에 없으면 [[새 화면 후보: 이름]], 앱이 하는 일은 [/이름/], 조건은 {이름}으로 적어요`);
+      else if (!filled(n.text)) add('P-08', 'error', `노드 ${n.id}의 이름이 비어 있어요`);
+    }
+    for (const e of f.edges) {
+      const a = f.nodes.get(e.from), b = f.nodes.get(e.to); const at = `${a.text} → ${b.text}`; const label = filled(e.label) ? e.label.trim() : '';
+      if (label && VAGUE.test(label)) { add('P-08', 'error', `${at}: '${label}'로는 무엇을 누르는지 알 수 없어요`); continue; }
+      if (a.kind === 'screen') {
+        if (e.dotted) { if (!/Q-\d{3}(?!\d)/.test(label)) add('P-08', 'error', `${at}: 점선(정하지 않은 연결)에는 질문 번호를 적어요`); }
+        else if (!label) add('P-08', 'error', `${at}: 연결선에 누르는 버튼·행동 이름이 없어요`);
+        else if (!pressName(label)) add('P-08', 'error', `${at}: 누르는 것의 이름을 작은따옴표로 적어요. 예: '완료' 누름 (지금: ${label})`);
+        else if (!ACT.test(label.replace(/['‘’][^'‘’]+['‘’]/g, ''))) add('P-08', 'error', `${at}: 이름 뒤에 행동을 적어요. 예: '완료' 누름 (지금: ${label})`);
+      } else if (!label && (a.kind === 'decision' || (a.kind !== 'start' && f.edges.filter(x => x.from === e.from).length > 1))) add('P-08', 'error', `${at}: 갈라지는 선에 조건이 없어요`);
+    }
+    if (!f.memos.length) { add('P-09', 'error', "'예외 화면 메모' 표가 없거나 비어 있어요"); continue; }
+    const names = new Set([...f.nodes.values()].map(n => n.screen || n.candidate).filter(Boolean));
+    for (const m of f.memos) {
+      if (!names.has(m.screen)) add('P-09', 'error', `예외 메모의 화면 '${m.screen}'이 플로우에 없어요`);
+      if (!filled(m.when) || !filled(m.show)) add('P-09', 'error', `${m.screen} 예외 메모의 상황 또는 보여 줄 것이 비어 있어요`);
+    }
+    for (const k of ['입력 실수', '결과 없음', '서버 오류']) if (!f.memos.some(m => m.when.includes(k))) add('P-09', 'warn', `'${k}' 메모가 없어요. 이 흐름에 정말 없는지 한 번 더 봐요`);
+  }
+  return found;
+}

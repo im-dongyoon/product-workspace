@@ -2,8 +2,8 @@
 // 와이어프레임 원본 검사. 사용: node check-wireframe.mjs [프로젝트 루트]
 // 읽는 파일: design/wireframes/*.md, design/ia.md, product/features·flows, design/figma-links.md. 오류가 있으면 종료 코드 1.
 import path from 'node:path';
-import { open, config, readIa, readFlows, frontmatter, none, pressName } from '../../../../scripts/lib/project.mjs';
-import { readWireframes, readLinks, goIds, KINDS, MUST_GO, WORDS } from './source.mjs';
+import { open, config, readIa, readFlows, frontmatter, none, filled, pressName } from '../../../../scripts/lib/project.mjs';
+import { readWireframes, readLinks, goIds, KINDS, MUST_GO, CAN_GO, STAY, WORDS } from './source.mjs';
 
 const p = open(process.argv[2]); const ia = readIa(p);
 if (!ia) { console.log('# 와이어프레임 검사\n\n`design/ia.md`가 없어요. `ia` 스킬로 먼저 만들어 주세요.'); process.exit(1); }
@@ -18,16 +18,17 @@ for (const w of wfs) {
   if (w.file !== `${w.id}.md`) add('W-01', 'error', w.file, `파일 이름이 화면 ID(${w.id || '빈 값'})와 달라요`);
   if (!s) { add('W-01', 'error', t, '화면 ID가 IA에 없어요'); continue; }
   if (w.heading !== `${s.id} ${s.name}`) add('W-01', 'error', t, `제목이 IA의 '${s.id} ${s.name}'과 달라요`);
-  if (!w.action) add('W-02', 'error', t, "'주요 행동'이 비어 있어요");
+  if (!filled(w.action)) add('W-02', 'error', t, "'주요 행동'이 비어 있어요");
   if (!w.elements.length) add('W-03', 'error', t, "'요소' 표가 비어 있어요");
   for (const e of w.elements) {
     const at = `${e.kind} '${e.text}'`;
     if (e.cells !== 4) add('W-03', 'error', t, `${at}: 표의 칸이 4개가 아니에요 (${e.cells}개)`);
     if (!KINDS.includes(e.kind)) { add('W-03', 'error', t, `'${e.kind}'는 쓸 수 없는 종류예요 (${KINDS.join('·')})`); continue; }
-    if (!e.text && e.kind !== '탭바') add('W-03', 'error', t, `${e.kind}의 글이 비어 있어요`);
+    if (!filled(e.text) && e.kind !== '탭바') add('W-03', 'error', t, `${e.kind}의 글이 비어 있어요`);
     if (!e.go) { if (MUST_GO.includes(e.kind)) add('W-04', 'error', t, `${at}: 누르면 어디로 가는지 없어요`); continue; }
     const ids = goIds(e.go);
-    if (!ids.length && !WORDS.includes(e.go)) add('W-04', 'error', t, `${at}: '${e.go}'는 화면 ID도 ${WORDS.join('·')}도 아니에요`);
+    if (!ids.length && !WORDS.includes(e.go)) add('W-04', 'error', t, `${at}: '${e.go}'는 화면 ID(S-000)도 ${WORDS.join('·')}도 아니에요`);
+    else if (e.kind === '상단바' ? !['뒤로', '닫기', '이전 화면'].includes(e.go) : STAY.includes(e.kind) ? e.go !== '그대로' : !CAN_GO.includes(e.kind)) add('W-04', 'error', t, `${at}: ${e.kind}에는 도착 '${e.go}'를 적을 수 없어요. 누르면 다른 화면으로 가는 것은 ${CAN_GO.join('·')} 중 하나로 적어요`);
     for (const id of ids) {
       if (!ia.byId.has(id)) add('W-04', 'error', t, `${at}: 도착 화면 ${id}가 IA에 없어요`);
       else if (!wfs.some(x => x.id === id)) add('W-04', 'warn', t, `${at}: 도착 화면 ${id}의 와이어프레임이 아직 없어요`);
@@ -48,8 +49,11 @@ for (const f of flows) {
     if (!press || !w) continue;
     const via = w.elements.some(x => x.go === press && ['뒤로', '닫기'].includes(press));   // 상단바의 뒤로·닫기는 IA의 상위 화면으로 간다
     if (via) { const up = ia.byId.get(a.screen)?.parent; if (b.screen && !none(up) && b.screen !== up) add('W-07', 'error', f.file, `${a.screen} '${press}': 플로우는 ${b.screen}, IA의 상위 화면은 ${up}예요`); continue; }
-    const el = w.elements.filter(x => x.text === press);
-    if (!el.length) add('W-07', 'error', f.file, `플로우는 ${a.screen}에서 '${press}'를 누르는데 와이어프레임에 그런 요소가 없어요`);
+    const same = w.elements.filter(x => x.text === press), el = same.filter(x => CAN_GO.includes(x.kind) || STAY.includes(x.kind));
+    const tab = w.elements.some(x => x.kind === '탭바') && ia.nav.find(n => n.name === press);
+    if (tab && !el.length) { if (b.screen && b.screen !== tab.first) add('W-07', 'error', f.file, `${a.screen} '${press}' 탭: 플로우는 ${b.screen}, IA는 ${tab.first}예요`); continue; }
+    if (!el.length) add('W-07', 'error', f.file, `플로우는 ${a.screen}에서 '${press}'를 누르는데 와이어프레임에 ${same.length ? `'${same[0].kind}'로만 있어 누를 수 없어요` : '그런 요소가 없어요'}`);
+    else if (!el.some(x => x.go)) add('W-07', 'error', f.file, `플로우는 ${a.screen}에서 '${press}'를 누르는데 와이어프레임에 도착 화면이 없어요`);
     else if (b.screen && !el.some(x => goIds(x.go).includes(b.screen))) add('W-07', 'error', f.file, `${a.screen} '${press}': 플로우는 ${b.screen}, 와이어프레임은 ${el[0].go || '(없음)'}로 가요`);
     else if (!b.screen) {
       // 사이에 앱이 하는 일·조건이 있으면 그 너머에서 처음 만나는 화면들과 비교

@@ -138,8 +138,8 @@ examples/                 예시 프로젝트
 | 파일 | 담는 것 |
 |-|-|
 | `product/meetings/M-000.md` | 회의 원문. 모든 인용의 근거 (말은 고치지 않음) |
-| `product/overview.md` | 제품 요약: 한 줄, 문제·기존 대안, 대상, 목표, 성공 기준, 기간, 첫 출시 범위, 안 하는 것, 위험 |
-| `product/features/F-000.md` | 기능 스펙: 요구사항 → 기능 → 9칸, 수용 기준(AC-F000-n), 핵심 기능 표시(`core`) |
+| `product/overview.md` | 제품 요약: 한 줄, 문제·기존 대안, 대상, 목표, 성공 기준, 기간, 안 하는 것, 위험 |
+| `product/features/F-000.md` | 기능 스펙: 요구사항 → 기능 → 9칸, 수용 기준(AC-F000-n), 핵심 기능 표시(`core`), 출시 범위(`release`와 범위 이유. 정본은 여기 한 곳) |
 | `product/flows/F-000.md` | 유저플로우(Mermaid): 화면마다 누르는 버튼 이름, 예외 화면 메모 |
 | `design/wireframes/S-000.md` | 와이어프레임 원본: 주요 행동, 요소, 누르면 가는 화면 |
 | `design/figma-links.md` | 화면 ID ↔ 피그마 프레임(node-id) 기록 |
@@ -153,6 +153,7 @@ examples/                 예시 프로젝트
 
 ```
 node scripts/check-product.mjs [프로젝트]                     # 기획 데이터: ID, 참조, 인용이 원문에 있는지, 결정·질문·기능 형식, 플로우 버튼 이름과 예외 메모
+node scripts/test-checks.mjs                                  # 검사 스크립트의 회귀 시험. 스크립트나 양식을 고친 뒤 돌린다
 node .agents/skills/ia/scripts/check-ia.mjs [프로젝트]       # IA
 node .agents/skills/wireframe/scripts/check-wireframe.mjs [프로젝트]     # 와이어프레임 원본, 플로우와 버튼 이름이 같은지
 node .agents/skills/prd/scripts/build-prd.mjs [프로젝트]                 # PRD 만들기 (--check: 최신인지만)

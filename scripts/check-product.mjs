@@ -4,7 +4,7 @@
 // 결과: 마크다운 보고서. 오류가 있으면 종료 코드 1.
 import fs from 'node:fs';
 import path from 'node:path';
-import { open, readFlows, pressName } from './lib/project.mjs';
+import { open, readFlows, checkFlows, filled } from './lib/project.mjs';
 
 const root = path.resolve(process.argv[2] || '.');
 const rd = (p) => { try { return fs.readFileSync(path.join(root, p), 'utf8').replace(/\r\n/g, '\n'); } catch { return null; } };
@@ -114,6 +114,8 @@ for (const p of scan) {
     if (!defined[type].has(id)) add('P-02', 'error', p, `${id}를 가리키는데 정의된 곳이 없어요`);
   }
 }
+// 자릿수가 많은 ID는 위에서 읽히지 않으므로 따로 잡는다
+for (const p of scan) for (const m of stripComments(rd(p)).matchAll(/\b[FQDMS]-\d{4,}\b/g)) add('P-02', 'error', p, `${m[0]}: ID는 숫자 세 자리예요`);
 if (noIa) add('P-02', 'info', 'S-000', 'IA(design/ia.md)가 아직 없어 화면 ID는 확인하지 않았어요');
 if (noPl) add('P-02', 'info', 'PL-00', '정책 폴더가 아직 없어 정책 ID는 확인하지 않았어요');
 
@@ -205,52 +207,29 @@ const ov = rd('product/overview.md');
 if (ov) {
   const h = fm(ov); const b = stripComments(body(ov));
   const secs = Object.fromEntries(b.split(/^## /m).slice(1).map(s => { const [t, ...rest] = s.split('\n'); return [t.trim(), rest.join('\n').replace(/^\s*-\s*[^:\n]+:\s*$/gm, '').trim()]; }));
-  const need = ['한 줄', '문제', '대상', '목표', '성공 기준', '첫 출시 범위', '안 하는 것'];
-  const empty = need.filter(n => !secs[n] || !secs[n].replace(/\|[-\s|]*\|/g, '').replace(/\|\s*기능\s*\|\s*이름\s*\|\s*포함\s*\|/, '').trim());
+  const need = ['한 줄', '문제', '대상', '목표', '성공 기준', '안 하는 것'];
+  // 출시 범위의 정본은 기능 파일의 release. 제품 요약에 다시 적으면 둘이 어긋난다
+  const dup = [...new Set((secs['첫 출시 범위'] || '').match(/F-\d{3}/g) || [])];
+  if (dup.length) add('P-07', 'error', '제품 요약', `'첫 출시 범위'에 ${dup.join(', ')}가 적혀 있어요. 출시 상태와 이유는 기능 파일의 release와 '범위 이유'에만 적고 이 표는 지워요`);
+  const empty = need.filter(n => !filled(secs[n]));
   if (h.status === '확정') for (const e of empty) add('P-07', 'error', '제품 요약', `확정인데 '${e}'가 비어 있어요`);
   else if (empty.length) add('P-07', 'info', '제품 요약', `아직 빈 칸: ${empty.join(', ')}`);
 }
 
-// ---------- P-08 유저플로우 연결선 ----------
-// 화면에서 나가는 선은 누르는 것의 이름이 있어야 한다. 예: -->|'산책 요청' 누름|
+// ---------- P-08 유저플로우 연결선 · P-09 예외 화면 메모 (규칙은 scripts/lib/project.mjs) ----------
 const flows = readFlows(open(root));
-const VAGUE = /자연스럽|자연히|알아서|저절로|자동으로\s*(이동|넘어)|(으)?로 (이동|넘어감|넘어간다|전환)$|(화면|페이지)(이|가)? (바뀜|전환됨|넘어감)$|^(다음|다음으로|이동|넘어감|넘어간다|진행|계속)$/;
-const ACT = /누르|누름|눌러|고르|고름|골라|선택|켜|켬|끄|끔|밀|넘김|당기|당김|끌|입력/;   // 이름 뒤에 오는 행동
-for (const f of flows) {
-  if (!defined.F.has(f.feature)) add('P-08', 'error', f.file, `기능 ${f.feature || '(빈 값)'}가 정의되지 않았어요`);
-  if (!f.edges.length) add('P-08', 'error', f.file, 'Mermaid 플로우에서 연결선을 찾지 못했어요');
-  for (const l of f.unread) add('P-08', 'error', f.file, `읽지 못한 줄이 있어요: ${l.replace(/\|/g, '¦')}`);
-  for (const n of f.nodes.values()) if (n.bare) add('P-08', 'error', f.file, `노드 ${n.id}에 이름이 없어요`);
-  for (const e of f.edges) {
-    const a = f.nodes.get(e.from), b = f.nodes.get(e.to); const at = `${a.text} → ${b.text}`;
-    if (e.label && VAGUE.test(e.label.trim())) { add('P-08', 'error', f.file, `${at}: '${e.label}'로는 무엇을 누르는지 알 수 없어요`); continue; }
-    if (a.kind === 'screen') {
-      if (e.dotted) { if (!/Q-\d{3}/.test(e.label)) add('P-08', 'error', f.file, `${at}: 점선(정하지 않은 연결)에는 질문 번호를 적어요`); }
-      else if (!e.label) add('P-08', 'error', f.file, `${at}: 연결선에 누르는 버튼·행동 이름이 없어요`);
-      else if (!pressName(e.label)) add('P-08', 'error', f.file, `${at}: 누르는 것의 이름을 작은따옴표로 적어요. 예: '완료' 누름 (지금: ${e.label})`);
-      else if (!ACT.test(e.label.replace(/['‘’][^'‘’]+['‘’]/g, ''))) add('P-08', 'error', f.file, `${at}: 이름 뒤에 행동을 적어요. 예: '완료' 누름 (지금: ${e.label})`);
-    } else if (!e.label && (a.kind === 'decision' || (a.kind !== 'start' && f.edges.filter(x => x.from === e.from).length > 1))) {
-      add('P-08', 'error', f.file, `${at}: 갈라지는 선에 조건이 없어요`);
-    }
-  }
-}
+for (const f of flows) if (!defined.F.has(f.feature)) add('P-08', 'error', f.file, `기능 ${f.feature || '(빈 값)'}가 정의되지 않았어요`);
+for (const x of checkFlows(flows)) add(x.rule, x.level, x.target, x.msg);
 for (const [id, f] of Object.entries(features)) {
   if (f.h.core && !['true', 'false'].includes(f.h.core)) add('P-06', 'error', id, "core는 true 또는 false예요");
   if (f.h.core !== 'true') continue;
   if (f.h.release !== '첫 출시') add('P-06', 'error', id, `핵심 기능(core)인데 release가 '${f.h.release}'예요`);
-  if (!flows.some(x => x.feature === id)) add('P-08', 'warn', id, '핵심 기능인데 유저플로우가 없어요');
+  if (!flows.some(x => x.feature === id)) add('P-08', 'error', id, '핵심 기능인데 유저플로우가 없어요');
 }
 
-// ---------- P-09 예외 화면 메모 ----------
-for (const f of flows) {
-  if (!f.memos.length) { add('P-09', 'error', f.file, "'예외 화면 메모' 표가 없거나 비어 있어요"); continue; }
-  const names = new Set([...f.nodes.values()].map(n => n.screen || n.candidate).filter(Boolean));
-  for (const m of f.memos) {
-    if (!names.has(m.screen)) add('P-09', 'error', f.file, `예외 메모의 화면 '${m.screen}'이 플로우에 없어요`);
-    if (!m.when || !m.show) add('P-09', 'error', f.file, `${m.screen} 예외 메모의 상황 또는 보여 줄 것이 비어 있어요`);
-  }
-  for (const k of ['입력 실수', '결과 없음', '서버 오류']) if (!f.memos.some(m => m.when.includes(k))) add('P-09', 'warn', f.file, `'${k}' 메모가 없어요. 이 흐름에 정말 없는지 한 번 더 봐요`);
-}
+// ---------- P-10 주석 ----------
+// HTML 주석은 처음 만나는 '-->'에서 닫힌다. 주석 안에 화살표를 적으면 나머지가 본문으로 새어 나온다
+for (const p of scan) if (stripComments(rd(p)).replace(/```[\s\S]*?```/g, '').replace(/`[^`\n]*`/g, '').includes('-->')) add('P-10', 'error', p, "주석이 중간에 닫혔어요. 주석 안에 화살표(--와 > 붙여 쓰기)를 적지 않아요");
 
 // ---------- 출력 ----------
 let guess = 0;
@@ -269,6 +248,6 @@ out.push('');
 const shown = findings.sort((a, b) => order[a.level] - order[b.level] || a.rule.localeCompare(b.rule));
 if (shown.length) { out.push('| 규칙 | 수준 | 대상 | 내용 |', '|-|-|-|-|'); for (const f of shown) out.push(`| ${f.rule} | ${f.level} | ${f.target} | ${f.msg} |`); }
 else out.push('걸린 규칙이 없어요.');
-out.push('', '규칙: P-01 ID 형식·중복 / P-02 없는 ID 참조 / P-03 회의 인용이 원문에 있는지 / P-04 결정 / P-05 질문 / P-06 기능 / P-07 제품 요약 / P-08 유저플로우 연결선 / P-09 예외 화면 메모');
+out.push('', '규칙: P-01 ID 형식·중복 / P-02 없는 ID 참조 / P-03 회의 인용이 원문에 있는지 / P-04 결정 / P-05 질문 / P-06 기능 / P-07 제품 요약 / P-08 유저플로우 연결선 / P-09 예외 화면 메모 / P-10 주석');
 console.log(out.join('\n'));
 process.exit(errors ? 1 : 0);

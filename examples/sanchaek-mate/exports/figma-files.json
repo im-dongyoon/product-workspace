@@ -1,0 +1,25 @@
+{
+  "설명": "build-figma.mjs가 만든 파일 목록. 손으로 고치지 않는다",
+  "files": {
+    "figma/flow-F-002.js": "d55c588183be9973",
+    "figma/wireframes-01.js": "33cf3c9bb20720cd",
+    "flows/F-002.svg": "f881f7df2e427e17",
+    "wireframes/S-001.svg": "200ad502e335c4e8",
+    "wireframes/S-002.svg": "8971f82f0f3d3432",
+    "wireframes/S-003.svg": "397ee17dad3c4c40",
+    "wireframes/S-010.svg": "31b0c08ba7dbab5c",
+    "wireframes/S-011.svg": "bcfd79bdc4995365",
+    "wireframes/S-012.svg": "387dadffc5fc41e7",
+    "wireframes/S-013.svg": "fccb384d68f7e98f",
+    "wireframes/S-014.svg": "d039c5b2ffef6e44",
+    "wireframes/S-015.svg": "170f8007fbd78157",
+    "wireframes/S-020.svg": "4a810cbff3dd8a3a",
+    "wireframes/S-021.svg": "10380226e0c5db8c",
+    "wireframes/S-022.svg": "2b292b43492396fc",
+    "wireframes/S-030.svg": "dea96613b6f415b9",
+    "wireframes/S-031.svg": "1697b05e607c3d22",
+    "wireframes/S-032.svg": "7578426ba6611c91",
+    "wireframes/S-090.svg": "3709968305c2496b",
+    "wireframes/board.svg": "6f3889765c148e89"
+  }
+}

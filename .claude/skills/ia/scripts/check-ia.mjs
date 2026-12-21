@@ -48,7 +48,7 @@ const flows = list('product/flows').map(f => {
   const blocks = [...text.matchAll(/```mermaid([\s\S]*?)```/g)].map(m => m[1]).join('\n');
   return {
     file: f,
-    ids: [...new Set(blocks.match(/S-\d{3}/g) || [])],
+    ids: [...new Set(blocks.match(/\bS-\d+/g) || [])],
     candidates: [...blocks.matchAll(/\[\[새 화면 후보:\s*([^\]]+)\]\]/g)].map(m => m[1].trim()),
   };
 });

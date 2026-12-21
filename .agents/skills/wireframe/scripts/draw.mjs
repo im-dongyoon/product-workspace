@@ -26,18 +26,20 @@ export const G = (name, items) => ['g', name, items];
 export const F = (name, x, y, w, h, items) => ['f', name, x, y, w, h, items];
 
 const esc = (s) => String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-function node(i) {
+// scope: 바깥 프레임 이름. 묶음 id 앞에 붙여 파일 안에서 겹치지 않게 한다 (S-010 상단바)
+function node(i, used, scope = '') {
+  const id = (name) => { const base = scope && !name.startsWith(scope) ? `${scope} ${name}` : name; let v = base, n = 2; while (used.has(v)) v = `${base} ${n++}`; used.add(v); return esc(v); };
   const pts = (a) => a.map(q => q.join(',')).join(' ');
   switch (i[0]) {
     case 'r': return `<rect x="${i[1]}" y="${i[2]}" width="${i[3]}" height="${i[4]}"${i[5] ? ` rx="${i[5]}"` : ''} fill="${i[6] || 'none'}"${i[7] ? ` stroke="${i[7]}" stroke-width="1"` : ''}${i[8] ? ' stroke-dasharray="4 4"' : ''}/>`;
     case 't': return `<text x="${i[1]}" y="${i[2]}" font-family="Noto Sans KR, sans-serif" font-size="${i[3]}" font-weight="${i[4] ? 700 : 400}" fill="${i[5]}">${esc(i[6])}</text>`;
     case 'l': return `<polyline points="${pts(i[1])}" fill="none" stroke="${i[2]}" stroke-width="1.5"${i[3] ? ' stroke-dasharray="5 5"' : ''}/>`;
     case 'p': return `<polygon points="${pts(i[1])}" fill="${i[2]}"/>`;
-    case 'g': return `<g id="${esc(i[1])}">\n${i[2].map(node).join('\n')}\n</g>`;
-    case 'f': return `<g id="${esc(i[1])}" transform="translate(${i[2]} ${i[3]})">\n${[R(0, 0, i[4], i[5], { fill: WHITE, stroke: LINE }), ...i[6]].map(node).join('\n')}\n</g>`;
+    case 'g': return `<g id="${id(i[1])}">\n${i[2].map(c => node(c, used, scope)).join('\n')}\n</g>`;
+    case 'f': return `<g id="${id(i[1])}" transform="translate(${i[2]} ${i[3]})">\n${[R(0, 0, i[4], i[5], { fill: WHITE, stroke: LINE }), ...i[6]].map(c => node(c, used, i[1])).join('\n')}\n</g>`;
   }
 }
-export const svg = (w, h, items, bg) => `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">\n${(bg ? [R(0, 0, w, h, { fill: bg })] : []).concat(items).map(node).join('\n')}\n</svg>\n`;
+export const svg = (w, h, items, bg, used = new Set()) => `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">\n${(bg ? [R(0, 0, w, h, { fill: bg })] : []).concat(items).map(c => node(c, used)).join('\n')}\n</svg>\n`;
 
 // ---------- 피그마 플러그인 코드 ----------
 // units: [{ name, items, box: [x,y,w,h] }]. 그릴 자리에 이미 다른 것이 있으면 이번에 그리는 것 전체를 맨 아래 빈 곳으로 옮긴다.

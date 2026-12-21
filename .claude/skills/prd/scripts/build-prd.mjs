@@ -5,7 +5,7 @@
 //   --check:   exports/prd.md가 최신인지만 확인
 import fs from 'node:fs';
 import path from 'node:path';
-import { open, config, frontmatter, sections, tableRows, stripComments, body } from '../../../../scripts/lib/project.mjs';
+import { open, config, frontmatter, sections, stripComments, body, filled } from '../../../../scripts/lib/project.mjs';
 
 const args = process.argv.slice(2); const keep = args.includes('--sources');
 const p = open(args.find(a => !a.startsWith('--')));
@@ -19,26 +19,24 @@ const clean = (t) => keep ? (t || '').trim() : (t || '')
 const slot = (name) => {
   // '- 라벨:' 뒤가 빈 줄은 뺀다
   const t = clean((ov[name] || '').split('\n').filter(l => !/^\s*-\s*[^:]+:\s*$/.test(l)).join('\n'));
-  if (!t) { blanks.push(name); return '_아직 비어 있음_'; }
+  if (!filled(t)) { blanks.push(name); return '_아직 비어 있음_'; }
   return t;
 };
 const feats = p.ls('product/features').map(f => { const text = p.rd(`product/features/${f}`); return { ...frontmatter(text), text, s: sections(text) }; }).filter(f => f.id);
-const cell = new Map(tableRows(ov['첫 출시 범위']).map(r => [r[0], r[2] || '']));
-// 첫 출시인지는 기능 파일의 release가 기준. 제품 요약 표와 다르면 멈춘다
-const LEAD = { '첫 출시': /^포함/, '다음': /^다음/, '보류': /^보류/, '검토': /^검토/ };
+// 이름·출시 상태·이유의 정본은 기능 파일이다. 제품 요약에서는 읽지 않는다
+const WHEN = { '첫 출시': '이번', '다음': '다음 단계', '보류': '보류', '검토': '아직 정하지 않음' };
 for (const f of feats) {
-  if (!cell.has(f.id)) problems.push(`${f.id} ${f.name}: 제품 요약 '첫 출시 범위' 표에 없어요`);
-  else if (LEAD[f.release] && !LEAD[f.release].test(cell.get(f.id))) problems.push(`${f.id} ${f.name}: 기능 파일은 '${f.release}', 제품 요약은 '${cell.get(f.id)}'`);
+  if (!Object.hasOwn(WHEN, f.release || '')) problems.push(`${f.id} ${f.name}: release '${f.release || ''}'는 쓸 수 없어요 (${Object.keys(WHEN).join('·')})`);
+  if (f.core === 'true' && f.release !== '첫 출시') problems.push(`${f.id} ${f.name}: 핵심 기능(core)인데 release가 '${f.release || ''}'예요`);
 }
-for (const id of cell.keys()) if (id && !feats.some(f => f.id === id)) problems.push(`${id}: 제품 요약에는 있는데 기능 파일이 없어요`);
 const core = feats.filter(f => f.core === 'true'), now = feats.filter(f => f.release === '첫 출시'), later = feats.filter(f => f.release !== '첫 출시');
 if (feats.length && !core.length) problems.push('핵심 기능이 없어요. 기능 파일 머리에 core: true를 적어요');
 if (problems.length) { console.log(['PRD를 만들지 않았어요. 원본을 먼저 고쳐요', ...problems.map(x => `- ${x}`)].join('\n')); process.exit(1); }
 
 const reqs = (f) => [...stripComments(body(f.text)).matchAll(/^### R-\d+\s+(.+)$/gm)].map(m => clean(m[1]));
-const why = (f) => clean(((f.s['왜'] || '').match(/^- 문제:\s*(.+)$/m) || [])[1]);
+const line = (f, k) => clean(((f.s['왜'] || '').match(new RegExp(`^- ${k}:[ \\t]*(.+)$`, 'm')) || [])[1]);
+const why = (f) => line(f, '문제'), note = (f) => line(f, '범위 이유');
 const acs = (f) => [...stripComments(f.text).matchAll(/^- \[[ xX]\] AC-F\d{3}-\d+\s+(.+)$/gm)].map(m => clean(m[1]));
-const note = (f) => clean(cell.get(f.id)).replace(/^(포함|다음 단계|다음|보류|검토)[.,]?\s*/, '').replace(/^\((.*)\)$/, '$1').trim();
 const row = (...c) => `| ${c.map(x => (x || '').replace(/\|/g, '/')).join(' | ')} |`;
 const table = (head, rows) => rows.length ? [row(...head), `|${head.map(() => '-').join('|')}|`, ...rows.map(r => row(...r))].join('\n') : '없음';
 
@@ -56,9 +54,9 @@ for (const f of core) {
 }
 out.push('## 4. 기능 범위', '', ...(ov['기간'] ? [`기간: ${slot('기간')}`, ''] : []));
 out.push('### 이번에 만들 것', '', table(['기능', '핵심', '사용자가 할 수 있는 일', '메모'], now.map(f => [f.name, f.core === 'true' ? '핵심' : '', reqs(f).join(' / '), note(f)])), '');
-const when = { '다음': '다음 단계', '보류': '보류', '검토': '아직 정하지 않음' };
-out.push('### 뒤로 미룰 것', '', table(['기능', '언제', '이유'], later.map(f => [f.name, when[f.release] || f.release, note(f)])), '');
-const drop = (ov['안 하는 것'] || '').split('\n').filter(l => /^\s*-\s*\S/.test(l)).map(clean).filter(l => !later.some(f => l.replace(/^\s*-\s*/, '') === f.name));
+for (const f of later) if (!note(f)) blanks.push(`${f.id} 범위 이유`);
+out.push('### 뒤로 미룰 것', '', table(['기능', '언제', '이유'], later.map(f => [f.name, WHEN[f.release], note(f)])), '');
+const drop = (ov['안 하는 것'] || '').split('\n').filter(l => /^\s*-\s*\S/.test(l)).map(clean);
 out.push('### 하지 않는 것', '', drop.length ? drop.join('\n') : '없음', '');
 const qs = p.ls('product/questions').map(f => p.rd(`product/questions/${f}`)).map(t => ({ ...frontmatter(t), title: ((t.match(/^# (.+)$/m) || [])[1] || '') })).filter(q => q.status === '열림');
 const mine = qs.filter(q => q.target === 'overview' || now.some(f => f.id === q.target || (Array.isArray(q.blocks) && q.blocks.includes(f.id))));
