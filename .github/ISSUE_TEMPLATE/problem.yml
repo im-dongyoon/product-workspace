@@ -1,0 +1,30 @@
+name: Something went wrong / 문제 알리기
+description: A skill or check script did not behave as expected. 스킬이나 검사 스크립트가 예상과 다르게 동작했어요.
+labels: ["bug"]
+body:
+  - type: input
+    id: skill
+    attributes:
+      label: Skill or script / 스킬 또는 스크립트
+      placeholder: kickoff, refine, scripts/check-product.mjs ...
+    validations:
+      required: true
+  - type: dropdown
+    id: agent
+    attributes:
+      label: Agent / 실행 환경
+      options:
+        - Claude Code
+        - Codex
+        - claude.ai/code or Claude desktop
+        - Codex Cloud
+        - Other / 기타
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected / 무슨 일이 있었고, 무엇을 기대했나요
+      description: Please remove any confidential meeting content. 회의 내용 중 공개하면 안 되는 부분은 지워 주세요.
+    validations:
+      required: true
