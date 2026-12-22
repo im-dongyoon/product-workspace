@@ -1,177 +1,188 @@
 # product-workspace
 
-기획·디자인·개발(웹·앱·서버) 팀이 함께 쓰는 **프로젝트 데이터 레포** 템플릿.
-프로젝트를 시작할 때 이 레포를 복사해서 쓴다. 복사한 레포는 그 프로젝트의 기획·디자인·기술 설계의 정본이 된다.
+**Paste in a meeting. Get a product plan your whole team can build from.**
 
-> 지금 상태: v0.4. `context`·`kickoff`·`refine`·`prd`·`ia`·`wireframe` 스킬과 기획 파일 양식이 완성된 샘플이고, 나머지 스킬·뷰어·CI는 만드는 중이다. 아래 표에 상태를 적어 두었다.
+Agent skills for Claude Code and Codex that turn messy meeting transcripts into a sourced product plan, a short list of decisions only you can make, a PRD, screen structure and wireframes. Every change arrives as a pull request.
 
----
+[한국어](README.ko.md) · [Install](#install) · [Where to use it](#where-to-use-it) · [Example output](examples/sanchaek-mate/)
 
-## 이 레포의 원칙
+![16 wireframes generated from one kickoff meeting](examples/sanchaek-mate/exports/wireframes/board.svg)
+<sub>From one 52-minute (fictional) kickoff meeting: 6 features, 12 decisions, 14 question cards, a PRD, a user flow and these 16 wireframes. [See every file it produced →](examples/sanchaek-mate/)</sub>
 
-| 원칙 | 뜻 |
-|-|-|
-| 프로젝트 데이터의 정본 | 무엇을, 왜, 어떻게 만들기로 했는지가 여기 있다. 담당자·일정·작업 진행은 두지 않는다 (관리 도구는 선택: 없음 / Linear / GitHub Issues / Jira) |
-| AI는 각자의 구독으로 | 팀원 각자의 Claude 또는 ChatGPT 구독으로 Claude Code·Codex를 쓴다. 서버, API 키, 크레딧이 없다 |
-| 고치는 권한 = GitHub 권한 | 고치기는 AI 도구에서, 승인은 PR에서, 보기는 뷰어(예정)에서 |
-| Figma는 예외 | 화면 모양의 정본은 Figma. 레포에는 화면 ID, 상태 목록, 와이어프레임 원본(그리기 위한 입력), 프레임 링크, 디자인 값(토큰), 화면 문구가 있다 |
-| 개발 레포는 별개 | 코드는 각 개발 레포에. 개발 레포에 바라는 것은 PR·브랜치 이름에 기능 ID(F-000)를 적는 것 하나 |
+> [!NOTE]
+> Skills, templates and generated documents are in **Korean**. You can chat with the agent in any language, but the files it writes will be Korean. Early release (v0.4): 6 skills work end to end, more are on the way.
 
-## 어디서 작업하나
+## Why use it
 
-IDE를 켤 필요 없다. 파일을 고치고 PR을 올리는 일은 AI 도구가 한다.
+You've tried asking an AI to "write a PRD from these meeting notes." It gives you something that reads well. Then the problems start.
 
-| 사람 | 작업하는 곳 |
-|-|-|
-| 개발자 | 터미널의 Claude Code 또는 Codex |
-| 기획·디자인 (Claude 구독) | Claude 데스크톱 앱의 Code 탭, 또는 브라우저 claude.ai/code (클라우드 세션은 설치 없이 레포를 열고, 레포의 스킬·규칙이 그대로 적용된다) |
-| 기획·디자인 (ChatGPT 구독) | Codex Cloud (chatgpt.com/codex, 데스크톱·모바일 앱) |
-| 기획 (Aside) | Aside 프로젝트에 이 레포 폴더를 열고 스킬을 말로 부른다. 기획 쪽 기본 환경으로 쓸 수 있다 |
-| 승인 | GitHub PR 화면 |
+**1. It makes things up, and you can't tell which parts.**
+The AI fills every blank with something plausible. Nobody decided half of it.
+→ Here, every decision carries the exact line it came from: `[M-001 47:10 "let's go with walk matching"]`. A script checks that each quote really exists in the transcript. Anything the agent guessed is tagged `[추정]` (guess) and becomes a question for you.
 
-환경마다 되는 것이 다르다.
+**2. The open questions hide inside long documents.**
+A 10-page plan with "TBD" scattered around. Nobody knows what to answer first.
+→ Here, each gap becomes one question card, ranked by what it blocks. Each option shows exactly what it will change. You reply with a number:
 
-| | Claude Code · Codex | Aside |
+```
+Q-004  Include walker ID verification in the first release?        blocks: F-001 sign-up
+
+Why we're asking: trust came up, but cost pushed it back
+  [M-001 37:30 "ID checks cost quite a bit per user"] [M-001 37:55 "let's look into it more"]
+
+1. Phone verification only, ID check later   (recommended)
+   → edits F-001.1 precondition and action · confirms D-011 · asks server team about cost
+2. No verification in the first release
+   → adds to "out of scope" · rejects D-011
+3. Full ID verification
+   → adds a requirement to F-001 · confirms D-011 · asks server team about cost and integration
+4. Write your own answer
+```
+<sub>Translated from [Q-004](examples/sanchaek-mate/product/questions/Q-004.md) in the example.</sub>
+
+**3. One change leaves ten stale copies.**
+Scope moves, and the PRD, the flow, the screen list and the dev ticket all disagree.
+→ Here, features, screens, questions and decisions have IDs (`F-001`, `S-010`, `Q-004`, `D-011`), and a fact lives in exactly one file. When you answer a question, `/refine` finds every file that points at what changed and fixes it in the same PR.
+
+**4. Decisions from three meetings ago are gone.**
+"Didn't we agree on Mapo-gu only?" Nobody can find where.
+→ Here, `decisions.md` keeps every decision as confirmed / undecided / rejected / superseded, with the quote. When a new meeting contradicts a confirmed decision, the agent doesn't overwrite it. It asks you which one wins.
+
+**5. Planning, design and dev drift apart.**
+→ Here, the same repo produces the PRD for stakeholders, the screen structure and wireframes for design (drawn into Figma if you want), and numbered acceptance criteria (`AC-F002-3`) that developers can put in test names.
+
+People do three things: **hold meetings, answer questions, approve PRs.** The agent and the check scripts do the rest.
+
+## Install
+
+**Requirements:** [Claude Code](https://docs.claude.com/en/docs/claude-code) or [Codex](https://developers.openai.com/codex), Node.js 18+, git. No npm install, no API keys, no server.
+
+This is a **template repo**, not a skill pack. The skills share check scripts and a folder layout, so copy the whole thing.
+
+**New project (recommended).** One repo per product:
+
+```bash
+gh repo create my-product --template im-dongyoon/product-workspace --private --clone
+cd my-product
+```
+
+Or click **Use this template** at the top of this page.
+
+**Inside an existing repo.** Drop it into a folder and open your agent there:
+
+```bash
+npx degit im-dongyoon/product-workspace planning
+cd planning
+```
+
+**Check it worked.** Start your agent in that folder and type `/` (Claude Code) or `$` (Codex). You should see `kickoff`, `refine`, `prd`, `ia`, `wireframe` and `context`.
+
+**5-minute test drive.** No meeting at hand? Run `/kickoff` and paste the sample transcript from [`examples/sanchaek-mate/product/meetings/M-001.md`](examples/sanchaek-mate/product/meetings/M-001.md). Then run `/refine` and answer a couple of questions.
+
+## Where to use it
+
+The same skills run wherever your team already works. Nobody needs an IDE: the agent edits the files and opens the PRs.
+
+| Where | Who it suits | Notes |
 |-|-|-|
-| 회의록 → 기획 → PRD, 검사 스크립트 | 됨 | 됨 (`node`만 있으면 됨) |
-| 피그마에 그리기 | 피그마 MCP. Full 좌석과 그 파일 편집 권한이 필요. Dev 좌석은 읽기만 | MCP 연결 안 됨. 로그인된 브라우저에서 피그마 파일을 열고 플러그인 코드를 실행해 그림 (길 2-B, **됨. 12/21 시험**). 그 파일 편집 권한이 필요. SVG 붙여 넣기(2-A)는 미시험 |
-| git push · PR | 됨 | 안 됨. 파일까지만 고치고 PR은 Claude Code나 Codex가 올림 |
+| **Claude Code** in the terminal | Developers, tech leads | Reads `.claude/skills/`. Full flow, including git and PRs |
+| **Codex** CLI or app | Developers on a ChatGPT plan | Reads `.agents/skills/`. Full flow |
+| **Claude desktop app** (Code tab) or [claude.ai/code](https://claude.ai/code) | PMs and designers on a Claude plan | Opens the repo with nothing to install locally |
+| [**Codex Cloud**](https://chatgpt.com/codex) (web, desktop, mobile) | PMs and designers on a ChatGPT plan | Same, on the ChatGPT side |
+| **GitHub** pull requests | Whoever approves | Review and merge what the agent proposed |
 
-## 일하는 흐름
+Everyone uses their own Claude or ChatGPT subscription. Nothing to host, no shared keys. Who can change the plan is simply who has write access on GitHub.
 
-```
-회의 → /kickoff (회의록 붙여 넣기) → 초안 + 질문 → PR 승인
-                                          ↓
-                         /refine 로 질문에 답 → AI가 영향받는 곳까지 고쳐 PR → 반복
-                                          ↓
-                    제품 확정 → /prd 로 PRD 한 장 내보내기
-                                          ↓
-                    /ia (디자인) · /tech-plan (개발, 예정)
-                                          ↓
-         /wireframe → 와이어프레임 + 플로우 차트를 AI가 피그마에 그림
-                                          ↓
-         피그마 코멘트로 함께 고침 → 최종 와이어프레임은 디자이너가
-                                          ↓
-         기능마다: 스펙 + 유저플로우(기획) → 화면·시안·문구(디자인) → API 계약(서버) → 착수 가능
-                                          ↓
-                    개발 레포에서 구현 → /align 으로 어디까지 됐는지 맞춤 → 출시
-```
+## Commands
 
-사람이 하는 일은 세 가지: **회의, 질문에 답하기, PR 승인**. 정리·수정·진행 확인은 AI와 스크립트가 한다.
+| Step | Claude Code | Codex | You get |
+|-|-|-|-|
+| Describe the project (optional) | `/context` | `$context` | Project rules in `project.config`, each tied to a line in your brief |
+| Paste your first meeting | `/kickoff` | `$kickoff` | Overview, features, user flows, decision log, question cards |
+| Answer questions | `/refine` | `$refine` | Your answer applied everywhere it matters, plus any new questions |
+| One-page PRD | `/prd` | `$prd` | `exports/prd.md`, ready to paste into Notion |
+| Screen structure | `/ia` | `$ia` | `design/ia.md`: tabs, screen list with IDs, entry points |
+| Wireframes | `/wireframe` | `$wireframe` | Wireframe specs, SVGs, and code to draw them in Figma |
 
-## 역할별 처음 할 일
+Plain words work too: "here are the meeting notes", "make the PRD".
 
-| 역할 | 처음 할 일 | 주로 만드는 것 |
+**No preset project types.** Paste your brief, an RFP or hackathon judging criteria into `product/context.md`, run `/context`, and the rules adapt. A 48-hour hackathon gets 3 questions per round, no PR reviews and success measured as demo moments. A real product gets the full treatment.
+
+## Skills
+
+| Skill | What it does | Status |
 |-|-|-|
-| 프로젝트 리드 | 이 레포 복사 → `product/context.md`에 컨텍스트 자유롭게 → `/context`로 규칙 승인 | 컨텍스트, 규칙 |
-| 기획 | 첫 회의록을 `/kickoff`에 → `/prd` → IA가 나오면 `/wireframe` | 제품 요약, PRD, 초기 와이어프레임, 기능 스펙, 유저플로우, 정책, 측정 계획 |
-| 디자인 | 제품 확정 뒤 `/ia` | IA, 디자인 시스템, 화면 상태, 화면 문구 (시안은 Figma) |
-| 서버 | 제품 확정 뒤 `/tech-plan` (예정) | 기술 기반, 데이터 모델, API 계약 |
-| 웹·앱 | 착수 가능한 기능을 개발 레포에서 구현, 모르는 건 `/refine`으로 질문 | 코드 (개발 레포) |
+| [`context`](.agents/skills/context/SKILL.md) | Reads your free-form project brief and proposes project rules, each with the line that justifies it | Ready |
+| [`kickoff`](.agents/skills/kickoff/SKILL.md) | Meeting transcript → ideas, decisions, questions, assumptions and numbers, all quoted. If the team settled on one product: overview, features, flows, questions. If not: a comparison of the candidates | Ready |
+| [`refine`](.agents/skills/refine/SKILL.md) | Asks the 3-5 most blocking questions, applies your answers, finds and fixes everything affected, logs the decision | Ready |
+| [`prd`](.agents/skills/prd/SKILL.md) | Builds a one-page PRD (target and problem, goals, core features, scope) from the plan files. Never writes new content | Ready |
+| [`ia`](.agents/skills/ia/SKILL.md) | Information architecture: navigation, screen list with IDs, entry points, shared screens | Ready |
+| [`wireframe`](.agents/skills/wireframe/SKILL.md) | Writes a spec per screen, renders SVG wireframes and flow charts, generates Figma plugin code to draw them | Ready (drawing into Figma: see below) |
+| `spec-new` · `spec-review` · `spec-confirm` | Feature spec drafting, multi-angle review, sign-off | Planned |
+| `screens` | Screens and states needed per feature | Planned |
+| `tech-plan` · `tech-spec` | Technical foundation, API contracts and data changes per feature | Planned |
+| `align` | Sync plan status with what is actually built in your code repos | Planned |
+| `setup` | One-time setup right after copying the template | Planned |
 
-## 스킬
+Each skill follows the same shape: `SKILL.md` (the procedure), `references/` (domain knowledge with primary sources), `scripts/` (checks), `assets/` (templates).
 
-| 스킬 | 하는 일 | 상태 |
-|-|-|-|
-| `context` | 자유 서술 컨텍스트 → 프로젝트 규칙 제안·승인 | **완성 (샘플)** |
-| `kickoff` | 회의록 → 후보 비교 또는 기획 초안 + 질문 | **완성 (샘플)** |
-| `refine` | 열린 질문에 답 → 영향받는 곳 수정 + 새 질문 | **완성 (샘플)** |
-| `ia` | 화면 구조(IA): 탭, 화면 목록과 ID, 진입점, 공통 화면 | **완성 (샘플)** |
-| `prd` | 제품 요약·기능 → PRD 한 장 (타겟과 문제, 목표, 핵심 기능, 기능 범위). 노션에 붙여 넣는 Markdown | **완성 (샘플)** |
-| `wireframe` | IA·유저플로우 → 화면별 와이어프레임 원본 → 피그마에 와이어프레임과 플로우 차트 그리기 | **원본·검사·재료는 완성 (샘플), 피그마에 그리기는 Aside 길 2-B만 됨 (12/21 시험). 피그마 MCP로 그리기는 미시험** |
-| `spec-new` · `spec-review` · `spec-confirm` | 기능 스펙·유저플로우 초안, 6관점 검토, 확정 | 예정 |
-| `screens` | 기능별 필요한 화면·상태 목록 | 예정 |
-| `tech-plan` · `tech-spec` | 기술 기반 / 기능별 API 계약·데이터 변경 | 예정 |
-| `align` | 개발 레포 기준으로 진행 상황 맞추기 | 예정 |
-| `setup` | 복사 직후 1회 설정 | 예정 |
+**Drawing into Figma.** `/wireframe` always produces SVG files and Figma plugin code. To place them in a Figma file:
+- With the Figma MCP server (`use_figma`): needs a Full seat and edit access to the file. *Not yet tested against a real file.*
+- Without MCP: a browser agent that can run code in an open Figma tab (tested with Aside) runs the same code through Figma's plugin API. This uses an unofficial path and may break if Figma changes.
+- Or import the SVGs manually.
 
-스킬 하나는 `SKILL.md`(절차) + `references/`(전문 지식, 1차 출처 표기) + `scripts/`(검사) + `assets/`(양식)로 되어 있다.
-
-쓰는 법:
-- Claude Code: `/ia` 또는 "IA 만들어 줘"
-- Codex: `$ia` 또는 "IA 만들어 줘"
-- Aside: "IA 만들어 줘"
-
-## 프로젝트 컨텍스트
-
-정해진 프로젝트 종류(유형)는 없다. 프로젝트마다 `product/context.md`에 자유롭게 적는다. 공고문, RFP, 심사 기준, 회사 메모는 원문 그대로 붙여 넣는다.
-
-- 모든 스킬은 일을 시작할 때 컨텍스트를 먼저 읽고 그 말을 기준으로 판단한다
-- `/context` 스킬이 컨텍스트에서 규칙을 끌어내 `project.config`의 `rules`로 제안하고, 승인받아 적는다
-
-| 규칙 | 정하는 것 | 기본값 |
-|-|-|-|
-| `success_format` | 성공을 무엇으로 판단하나 | 고객 행동 지표 |
-| `required_slots` | 기능을 확정할 때 반드시 채울 9칸 | 동작·결과·예외·표시 |
-| `questions_per_round` | 한 번에 묻는 질문 수 | 5 |
-| `common_screens` | IA에 꼭 있어야 할 공통 화면 | 오류 |
-| `skip` | 만들지 않을 산출물 | 없음 |
-| `pr_review` | PR 승인을 거칠지 | true |
-| `auto_recommend` | 답 없는 질문을 추천대로 처리해도 되는지 | false |
-
-예: "48시간 해커톤, 심사는 아이디어·완성도·발표" → 성공 기준은 심사 항목별 데모 장면, 필수 칸 3개, 질문 3개씩, 정책·측정 생략, PR 승인 없음
-
-## 폴더
+## What ends up in your repo
 
 ```
-AGENTS.md                 모든 AI가 읽는 팀 규칙 (Claude Code는 CLAUDE.md가 없으면 이 파일을 읽음)
-project.config            플랫폼, 관리 도구, 개발 레포, 브랜치 의미, Figma 파일, 규칙(rules)
-product/                  기획: context, overview, features, flows, policies, metrics, meetings, decisions
-design/                   디자인: ia, wireframes, figma-links, tokens, principles, copy
-tech/                     기술: architecture, data-model, api
-exports/                  스크립트가 만든 것: PRD, 피그마 재료(SVG, 코드). 손으로 고치지 않음
-.agents/skills/           공용 스킬 원본 (Codex와 Aside가 읽는 위치)
-.claude/skills/           Claude Code가 읽는 위치. 원본을 복사해 둔 것
-scripts/                  공용 스크립트
-docs/                     설계 문서
-examples/                 예시 프로젝트
+product/
+  context.md            Your project brief, pasted as-is
+  meetings/M-001.md     Meeting transcripts, never edited. The source of every quote
+  overview.md           Product summary: one-liner, problem, target users, goals, success criteria, out of scope, risks
+  features/F-001.md     One file per feature: requirements, 9-field spec, acceptance criteria (AC-F001-1)
+  flows/F-001.md        User flow in Mermaid, with the button that moves each step
+  questions/Q-001.md    One open question per file, with options and a recommendation
+  decisions.md          Decision log: confirmed / undecided / rejected / superseded, with quotes
+design/
+  ia.md                 Screen structure
+  wireframes/S-001.md   Wireframe spec per screen (input for drawing, not the final design)
+  figma-links.md        Screen ID ↔ Figma frame
+exports/                Generated files (PRD, SVGs, Figma code). Don't edit by hand
+project.config          Platform, Figma file, code repos, project rules
 ```
 
-## 스킬을 고칠 때
+The 9-field spec for each feature: precondition, trigger, action, result, exceptions, display, permissions, rules, data. `project.config` decides which of these must be filled before a feature is confirmed.
 
-1. `.agents/skills/` 아래 원본을 고친다
-2. `node scripts/sync-skills.mjs`로 `.claude/skills/`를 맞춘다 (`--check`를 붙이면 맞는지만 확인)
-3. 사람이 결과를 고친 이유는 해당 스킬 `references/`의 '우리 기준'에 한 줄씩 쌓는다
+## Checks
 
-## 기획 파일 양식
+Plain Node scripts, no dependencies. Agents run them before opening a PR; you can too.
 
-| 파일 | 담는 것 |
-|-|-|
-| `product/meetings/M-000.md` | 회의 원문. 모든 인용의 근거 (말은 고치지 않음) |
-| `product/overview.md` | 제품 요약: 한 줄, 문제·기존 대안, 대상, 목표, 성공 기준, 기간, 안 하는 것, 위험 |
-| `product/features/F-000.md` | 기능 스펙: 요구사항 → 기능 → 9칸, 수용 기준(AC-F000-n), 핵심 기능 표시(`core`), 출시 범위(`release`와 범위 이유. 정본은 여기 한 곳) |
-| `product/flows/F-000.md` | 유저플로우(Mermaid): 화면마다 누르는 버튼 이름, 예외 화면 메모 |
-| `design/wireframes/S-000.md` | 와이어프레임 원본: 주요 행동, 요소, 누르면 가는 화면 |
-| `design/figma-links.md` | 화면 ID ↔ 피그마 프레임(node-id) 기록 |
-| `product/questions/Q-000.md` | 질문 하나에 파일 하나: 받는 역할, 종류, 막는 것, 보기마다 수정안, 추천 |
-| `product/decisions.md` | 결정 한 줄씩: 확정·미정·기각·대체됨, 근거 인용 |
-| `product/candidates.md` | 회의가 서비스 하나로 안 모였을 때 후보 비교 |
-
-근거 표기: 회의 인용 `[M-001 47:10 "원문 그대로"]`, 질문 답 `[Q-001 답]`, AI가 채운 것 `[추정]`.
-
-## 검사 스크립트
-
-```
-node scripts/check-product.mjs [프로젝트]                     # 기획 데이터: ID, 참조, 인용이 원문에 있는지, 결정·질문·기능 형식, 플로우 버튼 이름과 예외 메모
-node scripts/test-checks.mjs                                  # 검사 스크립트의 회귀 시험. 스크립트나 양식을 고친 뒤 돌린다
-node .agents/skills/ia/scripts/check-ia.mjs [프로젝트]       # IA
-node .agents/skills/wireframe/scripts/check-wireframe.mjs [프로젝트]     # 와이어프레임 원본, 플로우와 버튼 이름이 같은지
-node .agents/skills/prd/scripts/build-prd.mjs [프로젝트]                 # PRD 만들기 (--check: 최신인지만)
-node .agents/skills/wireframe/scripts/build-figma.mjs [프로젝트]         # 피그마 재료 만들기 (--check: 최신인지만)
-node .agents/skills/refine/scripts/next-questions.mjs [프로젝트] --to 기획   # 다음에 물을 질문
-node .agents/skills/refine/scripts/impact.mjs F-002 [프로젝트]               # 바뀐 ID의 영향 찾기
+```bash
+node scripts/check-product.mjs                              # IDs, references, quotes exist in transcripts, decision/question/feature format
+node .agents/skills/ia/scripts/check-ia.mjs                 # IA
+node .agents/skills/wireframe/scripts/check-wireframe.mjs   # Wireframe specs match user flow button names
+node .agents/skills/refine/scripts/next-questions.mjs --to 기획   # Next questions to ask a role
+node .agents/skills/refine/scripts/impact.mjs F-002         # Everything affected by a change to F-002
+node scripts/test-checks.mjs                                # Regression tests for the checks themselves
 ```
 
-## 예시
+Run any of them against the example by adding `examples/sanchaek-mate`.
 
-가상 프로젝트 '산책메이트': 회의 1개로 `kickoff` → `refine` 1라운드 → `ia` → `prd`·`wireframe`까지 돌린 상태 (피그마에는 아직 그리지 않음). `examples/sanchaek-mate/`
+## Customizing
 
-```
-node scripts/check-product.mjs examples/sanchaek-mate
-```
+- **Edit skills in `.agents/skills/`** (read by Codex and other agents), then run `node scripts/sync-skills.mjs` to copy them to `.claude/skills/` (read by Claude Code). Add `--check` to only verify they match.
+- When you correct something the agent produced, add the reason as one line under "우리 기준" (our rules) in that skill's `references/` file. These lines override general guidance next time.
+- `AGENTS.md` holds the team rules every agent reads first.
 
-결과물 바로 보기: [PRD](examples/sanchaek-mate/exports/prd.md) · [플로우 차트](examples/sanchaek-mate/exports/flows/F-002.svg) · [와이어프레임](examples/sanchaek-mate/exports/wireframes/board.svg)
+## What this repo is not
 
-## 더 보기
+- **Not a task tracker.** No owners, dates or progress. Use Linear, GitHub Issues or Jira alongside it if you want.
+- **Not your design tool.** Figma owns how screens look. This repo holds screen IDs, states, wireframe specs and Figma links.
+- **Not your code repo.** Code lives in your app and server repos. The only ask: put the feature ID (`F-001`) in branch and PR names.
 
-- 설계 문서: [`docs/설계-v0.4.md`](docs/설계-v0.4.md)
+## Built something with it?
+
+We'd love to see it. [Share it in an issue](../../issues/new?template=showcase.yml): what you built, which skills you used, and what got in the way. Found a problem? [Report it here](../../issues/new?template=problem.yml).
+
+## License
+
+[MIT](LICENSE)

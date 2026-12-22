@@ -1,0 +1,43 @@
+name: Show what you built / 사용 사례 공유
+description: Tell us how you used product-workspace. 이 템플릿으로 무엇을 했는지 알려 주세요.
+title: "[Showcase] "
+labels: ["showcase"]
+body:
+  - type: textarea
+    id: project
+    attributes:
+      label: What did you use it for? / 어떤 프로젝트에 썼나요?
+      description: Product type, team size, hackathon or real product. 서비스 종류, 팀 규모, 해커톤인지 실제 제품인지
+    validations:
+      required: true
+  - type: checkboxes
+    id: skills
+    attributes:
+      label: Skills you used / 쓴 스킬
+      options:
+        - label: context
+        - label: kickoff
+        - label: refine
+        - label: prd
+        - label: ia
+        - label: wireframe
+  - type: dropdown
+    id: agent
+    attributes:
+      label: Where did you run it? / 어디서 썼나요?
+      multiple: true
+      options:
+        - Claude Code
+        - Codex
+        - claude.ai/code or Claude desktop
+        - Codex Cloud
+        - Other / 기타
+  - type: textarea
+    id: worked
+    attributes:
+      label: What worked, what got in the way / 좋았던 점, 막혔던 점
+  - type: input
+    id: link
+    attributes:
+      label: Link (optional) / 링크 (선택)
+      description: Public repo or write-up. 공개 레포나 후기 글
