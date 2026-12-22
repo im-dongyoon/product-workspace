@@ -179,6 +179,10 @@ Run any of them against the example by adding `examples/sanchaek-mate`.
 - **Not your design tool.** Figma owns how screens look. This repo holds screen IDs, states, wireframe specs and Figma links.
 - **Not your code repo.** Code lives in your app and server repos. The only ask: put the feature ID (`F-001`) in branch and PR names.
 
+## Built something with it?
+
+We'd love to see it. [Share it in an issue](../../issues/new?template=showcase.yml): what you built, which skills you used, and what got in the way. Found a problem? [Report it here](../../issues/new?template=problem.yml).
+
 ## License
 
 [MIT](LICENSE)
